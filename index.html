@@ -8,266 +8,325 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bolsa">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f1a14">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <style>
-:root{--bg:#0f1a14;--panel:#16241c;--line:#24382c;--ink:#eef4ef;--muted:#93a89a;--up:#3ddc84;--down:#ff6b6b;--warn:#f5c451;--radius:14px}
+/* IDEA: una app de bolsa del iPhone. Una "carrera" entre los cuatro estilos es la imagen principal. */
+:root{
+  --bg:#f2f2f7;--card:#ffffff;--card2:#f7f7fa;--ink:#0b0b0f;--muted:#6e6e76;--line:rgba(60,60,67,.14);
+  --up:#1f9d55;--down:#e5383b;--warn:#c27c00;
+  --s1:#0a84ff;--s2:#2bb24c;--s3:#ff9500;--s4:#a550e0;
+  --r:22px;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000;--card:#141416;--card2:#1c1c1f;--ink:#f5f5f7;--muted:#8e8e95;--line:rgba(255,255,255,.1);
+  --up:#32d74b;--down:#ff453a;--warn:#ffd60a;--s1:#409cff;--s2:#32d74b;--s3:#ff9f0a;--s4:#bf5af2;--shadow:none}}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 20px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:28px}
-h1{font-size:30px;line-height:1.1;margin:0;letter-spacing:-.02em}
-h2{font-size:19px;margin:0 0 10px}
-.muted{color:var(--muted);font-size:14px}
-.lede{font-size:18px;margin:8px 0 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
-.orders{display:flex;flex-direction:column;gap:10px}
-.order{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
-.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.buy{background:rgba(61,220,132,.18);color:var(--up)}
-.sell{background:rgba(255,107,107,.18);color:var(--down)}
-.half{background:rgba(245,196,81,.2);color:var(--warn)}
-.order b{font-size:17px}
-.order .amt{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-.order .why{grid-column:1/-1;color:var(--muted);font-size:14px}
-.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.style h3{margin:0;font-size:14px;color:var(--muted);font-weight:600}
-.big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0 8px;letter-spacing:-.01em}
-.kv{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px}
-.kv span:nth-child(odd){color:var(--muted)}
-.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:22px;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 36px) max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;flex-direction:column;gap:2px;padding:6px 4px 0}
+.eyebrow{font-size:13px;color:var(--muted);font-weight:600}
+h1{font:800 34px/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;letter-spacing:-.025em;margin:0}
+.lede{font-size:16px;color:var(--muted);margin:6px 0 0}
+h2{font:700 21px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;letter-spacing:-.01em;margin:0 4px 10px}
+.hint{font-size:13px;color:var(--muted);margin:8px 4px 0}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.num{font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.down{color:var(--down)}
-.bars{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.bar{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center;font-size:13px}
-.bar .track{height:10px;background:var(--line);border-radius:6px;position:relative;overflow:hidden}
-.bar .fill{position:absolute;top:0;bottom:0;border-radius:6px}
-.bar .val{text-align:right;font-variant-numeric:tabular-nums}
-.list{display:flex;flex-direction:column}
-.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row .sub{color:var(--muted);font-size:13px}
-.row .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.alerts{display:flex;gap:10px;font-size:13px;justify-content:flex-end;flex-wrap:wrap}
-.empty{color:var(--muted);font-size:15px;padding:6px 0}
-button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;background:var(--up);color:#06150c;min-height:44px}
-button.ghost{background:var(--line);color:var(--ink)}
-textarea{width:100%;min-height:110px;font:12px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
-.setup{display:flex;flex-direction:column;gap:10px}
-details summary{cursor:pointer;font-weight:600}
-details ul{padding-left:1.2em;color:var(--muted);font-size:14px}
+
+/* Para mañana */
+.ticket{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
+.ticket-row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.ticket-row:first-child{border-top:0}
+.mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;letter-spacing:-.02em}
+.t-name{font-weight:700;font-size:17px}
+.t-sub{font-size:13px;color:var(--muted);margin-top:1px}
+.t-right{text-align:right}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tag.buy{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up)}
+.tag.sell{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}
+.tag.half{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.t-amt{font-weight:700;font-size:15px;margin-top:4px}
+.calm{display:flex;align-items:center;gap:14px;padding:18px 16px}
+.calm svg{flex:none}
+.calm b{display:block;font-size:17px}
+.calm span{font-size:14px;color:var(--muted)}
+
+/* La carrera */
+.race{display:flex;flex-direction:column;gap:18px;padding:18px 16px 14px}
+.lane-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lane-name{font-weight:650;font-size:15px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.lane-val{font-weight:700;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
+.lane-val small{font-size:13px;font-weight:600;margin-left:6px}
+.track{position:relative;height:28px;margin-top:6px}
+.track::before{content:"";position:absolute;left:0;right:0;top:13px;height:3px;border-radius:2px;background:var(--line)}
+.track .mid{position:absolute;left:50%;top:5px;width:2px;height:19px;background:var(--muted);opacity:.35;border-radius:1px}
+.track .run{position:absolute;top:13px;height:3px;border-radius:2px}
+.track .runner{position:absolute;top:4px;width:21px;height:21px;margin-left:-10.5px;border-radius:50%;border:3px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:2px 0 0}
+@media (prefers-reduced-motion:no-preference){.track .runner,.track .run{transition:left .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1)}}
+
+/* Pestañas de estilo */
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 1 0;border:0;background:transparent;color:var(--muted);font:600 14px/1 inherit;padding:10px 12px;border-radius:10px;min-height:38px;white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.detail{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 12px 10px}
+.stat .k{font-size:12px;color:var(--muted);font-weight:600}
+.stat .v{font-size:19px;font-weight:700;margin-top:2px;letter-spacing:-.01em;white-space:nowrap}
+
+/* Listas */
+.list{padding:0;overflow:hidden}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:13px 16px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.i-title{font-weight:650;font-size:16px}
+.i-sub{font-size:13px;color:var(--muted)}
+.i-right{text-align:right;font-size:14px}
+.range{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:13px;font-weight:600;white-space:nowrap}
+.range i{display:block;width:26px;height:3px;border-radius:2px;background:var(--line)}
+.empty{padding:20px 16px;color:var(--muted);font-size:15px;text-align:center}
+.sub-h{font-size:13px;font-weight:700;color:var(--muted);text-transform:none;margin:4px 4px -6px}
+
+/* Avisos y ayuda */
+.notice{display:flex;flex-direction:column;gap:10px}
+.notice b{font-size:16px}
+.notice p{margin:0;color:var(--muted);font-size:14px}
+.code:not([hidden]){display:flex;flex-direction:column;gap:8px}
+button.primary,button.ghost{font:600 15px/1 inherit;border:0;border-radius:14px;padding:13px 16px;min-height:46px}
+button.primary{background:var(--s1);color:#fff}
+button.ghost{background:var(--card2);color:var(--ink)}
+textarea{width:100%;min-height:90px;font:11px/1.35 ui-monospace,Menlo,monospace;background:var(--card2);color:var(--ink);border:0;border-radius:12px;padding:10px}
+details{padding:0;overflow:hidden}
+details summary{list-style:none;cursor:pointer;padding:16px;font-weight:650;display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"›";font-size:22px;color:var(--muted);transform:rotate(90deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-90deg)}
+.help{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.help div{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14px;color:var(--muted)}
+.help div b{color:var(--ink)}
+.help .dot{margin-top:5px}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:-6px}
 .err{color:var(--down)}
-@media (max-width:380px){.styles{grid-template-columns:1fr}.bar{grid-template-columns:96px 1fr 58px}}
+@media (max-width:360px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:30px}}
 </style>
 </head>
 <body>
 <main>
-<header>
-  <h1>Mi bolsa de prueba</h1>
+<header class="top">
+  <span class="eyebrow" id="updated">&nbsp;</span>
+  <h1>Bolsa de prueba</h1>
   <p class="lede" id="lede">Cargando…</p>
-  <p class="muted" id="updated"></p>
 </header>
 
-<section id="avisos-sec" class="card setup" hidden>
-  <h2>Avisos en este móvil</h2>
-  <p class="muted" id="avisos-txt"></p>
-  <button id="avisos-btn" hidden>Activar avisos</button>
-  <div id="avisos-code" hidden>
-    <p class="muted">Copia este código y pégalo en el chat con Claude. Solo hace falta una vez.</p>
+<section class="card notice" id="avisos-sec" hidden>
+  <b>Avisos en este iPhone</b>
+  <p id="avisos-txt"></p>
+  <button class="primary" id="avisos-btn" hidden>Activar avisos</button>
+  <div id="avisos-code" class="code" hidden>
+    <p>Copia este código y pégalo en el chat con Claude. Solo hace falta una vez.</p>
     <textarea id="sub-json" readonly></textarea>
     <button class="ghost" id="copy-btn">Copiar código</button>
   </div>
 </section>
 
 <section>
-  <h2>Para mañana en Trade Republic</h2>
-  <p class="muted">Órdenes a mercado a partir de las 15:30 (hora de España). Cada estilo es una prueba aparte: con dinero real seguirías solo uno.</p>
-  <div class="orders" id="orders"></div>
+  <h2>Para mañana</h2>
+  <div class="card ticket" id="orders"></div>
+  <p class="hint">En Trade Republic, a mercado, a partir de las 15:30. Cada estilo es una prueba aparte: con dinero real seguirías solo uno.</p>
 </section>
 
 <section>
-  <h2>Cómo va cada estilo</h2>
-  <div class="styles" id="styles"></div>
-  <div class="card bars" id="bars"></div>
-  <p class="muted">Saldo = dinero metido + lo ganado o perdido en operaciones cerradas, con comisiones descontadas. "Tras impuestos" resta un 19 % a lo ganado.</p>
+  <h2>La carrera</h2>
+  <div class="card race" id="race"></div>
+  <p class="hint">Cada estilo empezó con 200 € y suma 100 € al mes. La bolita marca cuánto gana o pierde, con comisiones descontadas.</p>
 </section>
 
 <section>
-  <h2>Posiciones abiertas y alertas</h2>
-  <p class="muted">Precios en euros para poner las alertas de precio en la app de Trade Republic: avisan, pero no venden solas.</p>
-  <div class="card list" id="positions"></div>
-</section>
-
-<section>
-  <h2>Operaciones cerradas</h2>
-  <div class="card list" id="closed"></div>
+  <div class="seg" role="tablist" id="seg"></div>
+  <div class="detail" id="detail"></div>
 </section>
 
 <details class="card">
-  <summary>Cómo se usa cada estilo en Trade Republic</summary>
-  <ul>
-    <li><b>Stop fijo:</b> al comprar, pon una alerta en el precio de abajo y otra en el de arriba. Cuando salte una, vende todo a mercado.</li>
-    <li><b>Stop que sube:</b> pon una alerta en el precio de abajo y muévela cada vez que aquí salga uno más alto. Cuando salte, vende todo.</li>
-    <li><b>Venta por partes:</b> al llegar al precio de arriba vende la mitad; la otra mitad sigue como el stop que sube.</li>
-    <li><b>Límite de tiempo:</b> como el stop fijo, y si en 10 sesiones no salta ninguna, aquí saldrá "Vender todo".</li>
-  </ul>
-  <p class="muted">Prueba con dinero ficticio. No es asesoramiento financiero.</p>
+  <summary>Cómo se hace cada estilo en Trade Republic</summary>
+  <div class="help">
+    <div><span class="dot" style="background:var(--s1)"></span><span><b>Stop fijo.</b> Al comprar, pon una alerta en el precio de abajo y otra en el de arriba. Cuando salte una, vende todo a mercado.</span></div>
+    <div><span class="dot" style="background:var(--s2)"></span><span><b>Stop que sube.</b> Pon una alerta en el precio de abajo y súbela cada vez que aquí salga uno más alto. Cuando salte, vende todo.</span></div>
+    <div><span class="dot" style="background:var(--s3)"></span><span><b>Venta por partes.</b> Al llegar al precio de arriba vende la mitad. La otra mitad sigue como el stop que sube.</span></div>
+    <div><span class="dot" style="background:var(--s4)"></span><span><b>Límite de tiempo.</b> Como el stop fijo, y si en 10 sesiones no salta ninguna alerta, aquí saldrá "Vender todo".</span></div>
+  </div>
 </details>
+<p class="foot">Dinero ficticio. No es asesoramiento financiero.</p>
 </main>
 
 <script>
 const VAPID_PUBLIC = 'BAXMgovZOZqvNfEjVqWYgKY26MlweeiUeJ1V9uVY03OX2p3QflwAvEb07xPDTEZJm1g2fwIrJQQl29slBGb9VWA';
 const ESTILOS = ['Stop fijo', 'Stop que sube', 'Venta por partes', 'Límite de tiempo'];
-const COLORES = ['#3ddc84', '#58a6ff', '#f5c451', '#d68cff'];
+const CORTO = {'Stop fijo': 'Stop fijo', 'Stop que sube': 'Sube', 'Venta por partes': 'Por partes', 'Límite de tiempo': 'Tiempo'};
+const COLOR = {'Stop fijo': 'var(--s1)', 'Stop que sube': 'var(--s2)', 'Venta por partes': 'var(--s3)', 'Límite de tiempo': 'var(--s4)'};
+const TICKER = {apple:'AAPL', microsoft:'MSFT', nvidia:'NVDA', amazon:'AMZN', alphabet:'GOOGL', google:'GOOGL', meta:'META', tesla:'TSLA', jpmorgan:'JPM', visa:'V', 'coca-cola':'KO', 'coca cola':'KO'};
+const MARCA = {AAPL:'#555', MSFT:'#00a4ef', NVDA:'#76b900', AMZN:'#ff9900', GOOGL:'#4285f4', META:'#0866ff', TSLA:'#cc0000', JPM:'#5b3a29', V:'#1a1f71', KO:'#e41e2b'};
 const eur = new Intl.NumberFormat('es-ES', {style: 'currency', currency: 'EUR'});
-const pct = new Intl.NumberFormat('es-ES', {style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1});
+const pct = new Intl.NumberFormat('es-ES', {style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero'});
+const pct0 = new Intl.NumberFormat('es-ES', {style: 'percent', maximumFractionDigits: 0});
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const fmtEur = (v) => typeof v === 'number' ? eur.format(v) : '—';
-const fmtPct = (v) => typeof v === 'number' ? pct.format(v) : '—';
-const fmtDia = (s) => { if (!s) return '—'; const [y, m, d] = String(s).slice(0, 10).split('-'); return d && m ? `${d}/${m}/${y}` : s; };
-const signo = (e, v) => { if (typeof v === 'number') { if (v > 0) e.classList.add('up'); else if (v < 0) e.classList.add('down'); } return e; };
+const fE = (v) => typeof v === 'number' ? eur.format(v) : '—';
+const fP = (v) => typeof v === 'number' ? pct.format(v) : '—';
+const fDia = (s) => { if (!s) return '—'; const d = new Date(String(s).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? s : d.toLocaleDateString('es-ES', {day: 'numeric', month: 'short', timeZone: 'UTC'}); };
+const tone = (e, v) => { if (typeof v === 'number') { if (v > 0) e.classList.add('up'); else if (v < 0) e.classList.add('down'); } return e; };
+const tick = (name) => { const n = String(name || '').trim(); const t = TICKER[n.toLowerCase()]; return t || n.slice(0, 4).toUpperCase(); };
+const mono = (name) => { const t = tick(name); const m = el('div', 'mono', t.length > 4 ? t.slice(0, 4) : t); m.style.background = MARCA[t] || 'var(--muted)'; if (t.length >= 4) m.style.fontSize = '12px'; return m; };
+
+let DATA = null, elegido = ESTILOS[0];
+try { elegido = localStorage.getItem('estilo') || elegido; } catch (_) {}
 
 async function cargar() {
   try {
     const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    pintar(await r.json());
-  } catch (e) {
-    $('lede').textContent = 'No se han podido cargar los datos.';
-    $('lede').classList.add('err');
+    DATA = await r.json(); pintar();
+  } catch (e) { $('lede').textContent = 'No se han podido cargar los datos.'; $('lede').classList.add('err'); }
+}
+
+function pintar() {
+  const d = DATA, est = d.estilos || [];
+  // Cabecera
+  if (d.actualizado) {
+    const t = new Date(d.actualizado), hoy = new Date();
+    const mismoDia = t.toDateString() === hoy.toDateString();
+    $('updated').textContent = (mismoDia ? 'Actualizado hoy a las ' + t.toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit'}) : 'Actualizado el ' + t.toLocaleDateString('es-ES', {weekday: 'long', day: 'numeric', month: 'long'}));
+  }
+  const cerr = est.reduce((a, s) => a + (s.cerradas || 0), 0);
+  if (!cerr) $('lede').textContent = 'Aún no hay operaciones cerradas. Los cuatro estilos están empatados.';
+  else { const m = est.slice().sort((a, b) => (b.ganado || 0) - (a.ganado || 0))[0]; $('lede').textContent = `Va ganando ${m.estilo}, con ${fE(m.ganado)} (${fP(m.rentabilidad)}) tras ${cerr} operaciones cerradas en total.`; }
+
+  // Para mañana
+  const o = $('orders'); o.replaceChildren();
+  const pm = d.para_manana || [];
+  if (!pm.length) {
+    const c = el('div', 'calm');
+    c.innerHTML = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="currentColor" opacity=".08"/><path d="M24.5 11.5a9 9 0 1 0 4 11.6 7.5 7.5 0 0 1-4-11.6z" fill="var(--s1)"/></svg>';
+    const t = el('div'); t.append(el('b', null, 'Nada que hacer mañana'), el('span', null, 'Puedes dejar la app tranquila.')); c.append(t); o.append(c);
+  }
+  for (const x of pm) {
+    const r = el('div', 'ticket-row');
+    const mid = el('div'); mid.append(el('div', 't-name', x.accion || '—'), el('div', 't-sub', x.estilo + (x.motivo ? ' · ' + x.motivo : '')));
+    const right = el('div', 't-right');
+    right.append(el('span', 'tag ' + (x.orden === 'Comprar' ? 'buy' : x.orden === 'Vender la mitad' ? 'half' : 'sell'), x.orden));
+    if (typeof x.importe === 'number') right.append(el('div', 't-amt num', fE(x.importe)));
+    r.append(mono(x.accion), mid, right); o.append(r);
+  }
+
+  // Carrera: −10 % … +10 %
+  const race = $('race'); race.replaceChildren();
+  const lim = Math.max(0.1, ...est.map((s) => Math.abs(s.rentabilidad || 0)));
+  for (const s of est) {
+    const lane = el('div');
+    const head = el('div', 'lane-head');
+    const nm = el('div', 'lane-name'); const dt = el('span', 'dot'); dt.style.background = COLOR[s.estilo]; nm.append(dt, document.createTextNode(s.estilo));
+    const val = el('div', 'lane-val num', fE(s.saldo)); const sm = tone(el('small', 'num', fP(s.rentabilidad)), s.rentabilidad); val.append(sm);
+    head.append(nm, val);
+    const tr = el('div', 'track'); tr.append(el('span', 'mid'));
+    const p = 50 + Math.max(-1, Math.min(1, (s.rentabilidad || 0) / lim)) * 48;
+    const run = el('span', 'run'); run.style.background = COLOR[s.estilo]; run.style.left = Math.min(50, p) + '%'; run.style.width = Math.abs(p - 50) + '%';
+    const rn = el('span', 'runner'); rn.style.background = COLOR[s.estilo]; rn.style.left = p + '%';
+    tr.append(run, rn); lane.append(head, tr); race.append(lane);
+  }
+  const sc = el('div', 'scale'); sc.append(el('span', null, '−' + pct0.format(lim)), el('span', null, '0'), el('span', null, '+' + pct0.format(lim))); race.append(sc);
+
+  pintarSeg(); pintarDetalle();
+}
+
+function pintarSeg() {
+  const seg = $('seg'); seg.replaceChildren();
+  for (const e of ESTILOS) {
+    const b = el('button', null, CORTO[e]); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(e === elegido));
+    b.onclick = () => { elegido = e; try { localStorage.setItem('estilo', e); } catch (_) {} pintarSeg(); pintarDetalle(); };
+    seg.append(b);
   }
 }
 
-function pintar(d) {
-  const estilos = d.estilos || [];
-  const cerradasTot = estilos.reduce((a, s) => a + (s.cerradas || 0), 0);
-  if (!cerradasTot) $('lede').textContent = 'Aún no hay operaciones cerradas: los cuatro estilos siguen con su dinero inicial.';
-  else {
-    const mejor = estilos.slice().sort((a, b) => (b.saldo || 0) - (a.saldo || 0))[0];
-    $('lede').textContent = `Va por delante ${mejor.estilo}, con ${fmtEur(mejor.saldo)} de saldo, tras ${cerradasTot} operaciones cerradas entre los cuatro estilos.`;
-  }
-  if (d.actualizado) {
-    const t = new Date(d.actualizado);
-    $('updated').textContent = 'Actualizado el ' + t.toLocaleString('es-ES', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'});
-  }
+function pintarDetalle() {
+  const d = DATA, box = $('detail'); box.replaceChildren();
+  const s = (d.estilos || []).find((x) => x.estilo === elegido) || {};
+  const stats = el('div', 'stats');
+  const stat = (k, v, t) => { const c = el('div', 'stat'); c.append(el('div', 'k', k)); const vv = el('div', 'v num', v); if (t !== undefined) tone(vv, t); c.append(vv); return c; };
+  stats.append(stat('Ganado', fE(s.ganado), s.ganado), stat('Aciertos', typeof s.acierto === 'number' ? pct0.format(s.acierto) : '—'), stat('Cerradas', String(s.cerradas ?? 0)),
+    stat('Abiertas', String(s.abiertas ?? 0)), stat('Comisiones', fE(s.comisiones)), stat('Tras impuestos', fE(s.tras_impuestos), s.tras_impuestos));
+  box.append(stats);
 
-  // Para mañana
-  const orders = $('orders'); orders.replaceChildren();
-  const pm = d.para_manana || [];
-  if (!pm.length) orders.append(el('p', 'empty', 'Nada que hacer mañana.'));
-  for (const o of pm) {
-    const c = el('div', 'card order');
-    const cls = o.orden === 'Comprar' ? 'buy' : o.orden === 'Vender la mitad' ? 'half' : 'sell';
-    c.append(el('span', 'pill ' + cls, o.orden), el('b', null, o.accion || '—'), el('span', 'amt', o.importe ? fmtEur(o.importe) : ''));
-    c.append(el('span', 'why', [o.estilo, o.motivo].filter(Boolean).join(' · ')));
-    orders.append(c);
-  }
-
-  // Estilos
-  const st = $('styles'); st.replaceChildren();
-  for (const s of estilos) {
-    const c = el('div', 'card style');
-    c.append(el('h3', null, s.estilo), el('div', 'big', fmtEur(s.saldo)));
-    const kv = el('div', 'kv');
-    kv.append(el('span', null, 'Rentabilidad'), signo(el('span', null, fmtPct(s.rentabilidad)), s.rentabilidad));
-    kv.append(el('span', null, 'Aciertos'), el('span', null, fmtPct(s.acierto)));
-    kv.append(el('span', null, 'Abiertas'), el('span', null, String(s.abiertas ?? 0)));
-    kv.append(el('span', null, 'Cerradas'), el('span', null, String(s.cerradas ?? 0)));
-    kv.append(el('span', null, 'Comisiones'), el('span', null, fmtEur(s.comisiones)));
-    kv.append(el('span', null, 'Tras impuestos'), signo(el('span', null, fmtEur(s.tras_impuestos)), s.tras_impuestos));
-    c.append(kv); st.append(c);
-  }
-
-  // Barras: ganado o perdido por estilo
-  const bars = $('bars'); bars.replaceChildren(el('div', 'muted', 'Ganado o perdido de cada estilo'));
-  const max = Math.max(1, ...estilos.map((s) => Math.abs(s.ganado || 0)));
-  estilos.forEach((s) => {
-    const i = Math.max(0, ESTILOS.indexOf(s.estilo));
-    const row = el('div', 'bar'); row.append(el('span', null, s.estilo));
-    const track = el('div', 'track'); const fill = el('div', 'fill');
-    const w = Math.abs(s.ganado || 0) / max * 50;
-    fill.style.background = (s.ganado || 0) < 0 ? 'var(--down)' : COLORES[i];
-    fill.style.left = (s.ganado || 0) < 0 ? (50 - w) + '%' : '50%'; fill.style.width = Math.max(w, 0.6) + '%';
-    track.append(fill); row.append(track, signo(el('span', 'val', fmtEur(s.ganado)), s.ganado));
-    bars.append(row);
-  });
-
-  // Posiciones
-  const pos = $('positions'); pos.replaceChildren();
-  const ps = d.posiciones || [];
-  if (!ps.length) pos.append(el('p', 'empty', 'No hay posiciones abiertas.'));
+  box.append(el('div', 'sub-h', 'Abiertas · alertas para la app'));
+  const pl = el('div', 'card list'); const ps = (d.posiciones || []).filter((p) => p.estilo === elegido);
+  if (!ps.length) pl.append(el('div', 'empty', 'Ninguna posición abierta.'));
   for (const p of ps) {
-    const r = el('div', 'row');
-    const izq = el('div'); izq.append(el('div', null, p.accion || '—'), el('div', 'sub', `${p.estilo} · desde ${fmtDia(p.fecha)} · entrada ${fmtEur(p.entrada)}`));
-    const al = el('div', 'alerts');
-    al.append(el('span', 'down', '↓ ' + fmtEur(p.alerta_baja)));
-    if (typeof p.alerta_alta === 'number') al.append(el('span', 'up', '↑ ' + fmtEur(p.alerta_alta)));
-    r.append(izq, al); pos.append(r);
+    const it = el('div', 'item'); const mid = el('div');
+    mid.append(el('div', 'i-title', p.accion || '—'), el('div', 'i-sub num', 'Compra ' + fE(p.entrada) + ' · ' + fDia(p.fecha)));
+    const r = el('div', 'range num');
+    r.append(el('span', 'down', fE(p.alerta_baja)), el('i'));
+    if (typeof p.alerta_alta === 'number') r.append(el('span', 'up', fE(p.alerta_alta)));
+    it.append(mono(p.accion), mid, r); pl.append(it);
   }
+  box.append(pl);
 
-  // Cerradas
-  const cl = $('closed'); cl.replaceChildren();
-  const cs = d.cerradas || [];
-  if (!cs.length) cl.append(el('p', 'empty', 'Aún no hay operaciones cerradas.'));
+  box.append(el('div', 'sub-h', 'Cerradas'));
+  const cl = el('div', 'card list'); const cs = (d.cerradas || []).filter((c) => c.estilo === elegido);
+  if (!cs.length) cl.append(el('div', 'empty', 'Todavía ninguna.'));
   for (const c of cs) {
-    const r = el('div', 'row');
-    const izq = el('div'); izq.append(el('div', null, c.accion || '—'), el('div', 'sub', `${c.estilo} · ${fmtDia(c.fecha_salida)} · ${fmtEur(c.entrada)} → ${fmtEur(c.salida)}`));
-    const der = el('div', 'num'); der.append(signo(el('div', null, fmtEur(c.resultado)), c.resultado), signo(el('div', 'sub', fmtPct(c.pct)), c.pct));
-    r.append(izq, der); cl.append(r);
+    const it = el('div', 'item'); const mid = el('div');
+    mid.append(el('div', 'i-title', c.accion || '—'), el('div', 'i-sub num', fE(c.entrada) + ' → ' + fE(c.salida) + ' · ' + fDia(c.fecha_salida)));
+    const r = el('div', 'i-right num'); r.append(tone(el('div', null, fE(c.resultado)), c.resultado), tone(el('div', 'i-sub', fP(c.pct)), c.pct));
+    it.append(mono(c.accion), mid, r); cl.append(it);
   }
+  box.append(cl);
 }
 
 // ---- Avisos ----
 const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const b64ToBytes = (b64) => { const p = '='.repeat((4 - b64.length % 4) % 4); const s = atob((b64 + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, (c) => c.charCodeAt(0)); };
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
 
 async function prepararAvisos() {
-  const sec = $('avisos-sec'), txt = $('avisos-txt'), btn = $('avisos-btn');
   if (!('serviceWorker' in navigator)) return;
   const reg = await navigator.serviceWorker.register('sw.js');
-  const soporta = 'PushManager' in window && 'Notification' in window;
-  if (!soporta) {
-    sec.hidden = false;
-    txt.textContent = standalone ? 'Este móvil no admite avisos de webs. Hace falta iOS 16.4 o posterior.' : 'Para recibir avisos: en Safari pulsa Compartir → "Añadir a pantalla de inicio", y abre la página desde ese icono.';
+  const sec = $('avisos-sec'), txt = $('avisos-txt'), btn = $('avisos-btn');
+  if (!('PushManager' in window) || !('Notification' in window)) {
+    if (standalone) return;
+    sec.hidden = false; txt.textContent = 'Para recibir avisos, en Safari pulsa Compartir → "Añadir a pantalla de inicio" y abre la app desde ese icono.';
     return;
   }
   const sub = await reg.pushManager.getSubscription();
   if (sub && Notification.permission === 'granted') {
-    if (localStorageGet('avisos-ok') === '1') return; // ya configurado
-    mostrarCodigo(sub);
-    sec.hidden = false;
-    txt.textContent = 'Los avisos están activados en este móvil.';
-    return;
+    if (lsGet('avisos-ok') === '1') return;
+    sec.hidden = false; txt.textContent = 'Avisos activados.'; mostrarCodigo(sub); return;
   }
   sec.hidden = false;
   if (Notification.permission === 'denied') { txt.textContent = 'Los avisos están bloqueados. Actívalos en Ajustes → Notificaciones → Bolsa.'; return; }
-  txt.textContent = 'Recibe cada noche lo que tendrías que hacer al día siguiente.';
+  txt.textContent = 'Cada noche te llega lo que tendrías que hacer al día siguiente.';
   btn.hidden = false;
   btn.onclick = async () => {
     btn.disabled = true;
     try {
-      const perm = await Notification.requestPermission();
-      if (perm !== 'granted') { txt.textContent = 'No has dado permiso para los avisos.'; btn.disabled = false; return; }
+      if (await Notification.requestPermission() !== 'granted') { txt.textContent = 'No has dado permiso para los avisos.'; btn.disabled = false; return; }
       const s = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC)});
-      btn.hidden = true;
-      txt.textContent = 'Avisos activados.';
-      mostrarCodigo(s);
-    } catch (e) {
-      txt.textContent = 'No se han podido activar: ' + e.message;
-      btn.disabled = false;
-    }
+      btn.hidden = true; txt.textContent = 'Avisos activados.'; mostrarCodigo(s);
+    } catch (e) { txt.textContent = 'No se han podido activar: ' + e.message; btn.disabled = false; }
   };
 }
 function mostrarCodigo(sub) {
-  $('avisos-code').hidden = false;
-  $('sub-json').value = JSON.stringify(sub);
+  $('avisos-code').hidden = false; $('sub-json').value = JSON.stringify(sub);
   $('copy-btn').onclick = async () => {
     try { await navigator.clipboard.writeText($('sub-json').value); $('copy-btn').textContent = 'Copiado'; }
     catch (_) { $('sub-json').select(); $('copy-btn').textContent = 'Selecciónalo y cópialo a mano'; }
-    localStorageSet('avisos-ok', '1');
+    lsSet('avisos-ok', '1');
   };
 }
-function localStorageGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
-function localStorageSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
 
 cargar();
 prepararAvisos().catch(() => {});
