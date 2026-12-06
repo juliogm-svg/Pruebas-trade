@@ -294,7 +294,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
 
 async function prepararAvisos() {
   if (!('serviceWorker' in navigator)) return;
-  const reg = await navigator.serviceWorker.register('sw.js');
+  const reg = await navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'});
   const sec = $('avisos-sec'), txt = $('avisos-txt'), btn = $('avisos-btn');
   if (!('PushManager' in window) || !('Notification' in window)) {
     if (standalone) return;
