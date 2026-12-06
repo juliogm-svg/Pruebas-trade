@@ -1,0 +1,13 @@
+{
+  "actualizado": "2026-12-06T15:15:00+01:00",
+  "aviso": "La prueba está lista. La primera revisión es el lunes a las 22:43.",
+  "para_manana": [],
+  "estilos": [
+    {"estilo": "Stop fijo", "metido": 200, "ganado": 0, "saldo": 200, "rentabilidad": 0, "acierto": null, "abiertas": 0, "cerradas": 0, "comisiones": 0, "tras_impuestos": 0},
+    {"estilo": "Stop que sube", "metido": 200, "ganado": 0, "saldo": 200, "rentabilidad": 0, "acierto": null, "abiertas": 0, "cerradas": 0, "comisiones": 0, "tras_impuestos": 0},
+    {"estilo": "Venta por partes", "metido": 200, "ganado": 0, "saldo": 200, "rentabilidad": 0, "acierto": null, "abiertas": 0, "cerradas": 0, "comisiones": 0, "tras_impuestos": 0},
+    {"estilo": "Límite de tiempo", "metido": 200, "ganado": 0, "saldo": 200, "rentabilidad": 0, "acierto": null, "abiertas": 0, "cerradas": 0, "comisiones": 0, "tras_impuestos": 0}
+  ],
+  "posiciones": [],
+  "cerradas": []
+}
