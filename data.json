@@ -1,57 +1,14 @@
 {
-  "actualizado": "2026-12-07T12:46:26+01:00",
-  "aviso": "Hoy a las 15:30: Coca-Cola 100 € (Mantener + Sin filtro de mercado), Microsoft 100 € (Mantener + Caídas), Visa 50 €, Apple 50 € (Mantener).",
-  "para_manana": [
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "Coca-Cola",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Arranque: de las que más han subido en 12 meses (+35 %)"
-    },
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "Visa",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Arranque: de las que más han subido en 12 meses (+31 %)"
-    },
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "Apple",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Arranque: de las que más han subido en 12 meses (+23 %)"
-    },
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "Microsoft",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Arranque: de las que más han subido en 12 meses (+16 %)"
-    },
-    {
-      "estilo": "Comprar en caídas",
-      "accion": "Microsoft",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Sobre su media de 200 y RSI 27 (< 30): caída en tendencia larga"
-    },
-    {
-      "estilo": "Sin filtro de mercado",
-      "accion": "Coca-Cola",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Tendencia al alza, RSI 51 y volumen sobre la media; compra aunque el S&P 500 está bajo su media de 200"
-    }
-  ],
+  "actualizado": "2026-12-07T23:00:42+01:00",
+  "aviso": "Nada que hacer mañana. Hoy se hicieron las 6 compras previstas; aún ningún estilo gana (Comprar y mantener −0,9 %, los demás 0 %).",
+  "para_manana": [],
   "estilos": [
     {
       "estilo": "Stop fijo",
       "metido": 200,
       "ganado": 0,
       "saldo": 200,
-      "rentabilidad": 0,
+      "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
@@ -64,7 +21,7 @@
       "metido": 200,
       "ganado": 0,
       "saldo": 200,
-      "rentabilidad": 0,
+      "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
@@ -77,7 +34,7 @@
       "metido": 200,
       "ganado": 0,
       "saldo": 200,
-      "rentabilidad": 0,
+      "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
@@ -90,7 +47,7 @@
       "metido": 200,
       "ganado": 0,
       "saldo": 200,
-      "rentabilidad": 0,
+      "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
@@ -101,14 +58,14 @@
     {
       "estilo": "Comprar y mantener",
       "metido": 200,
-      "ganado": 0,
-      "saldo": 200,
-      "rentabilidad": 0,
+      "ganado": -1.87,
+      "saldo": 198.13,
+      "rentabilidad": -0.0094,
       "acierto": null,
-      "abiertas": 0,
+      "abiertas": 4,
       "cerradas": 0,
-      "comisiones": 0,
-      "tras_impuestos": 0,
+      "comisiones": 4,
+      "tras_impuestos": -1.87,
       "libre": 0
     },
     {
@@ -116,33 +73,33 @@
       "metido": 200,
       "ganado": 0,
       "saldo": 200,
-      "rentabilidad": 0,
+      "rentabilidad": 0.0,
       "acierto": null,
-      "abiertas": 0,
+      "abiertas": 1,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 150
+      "libre": 150.0
     },
     {
       "estilo": "Sin filtro de mercado",
       "metido": 200,
       "ganado": 0,
       "saldo": 200,
-      "rentabilidad": 0,
+      "rentabilidad": 0.0,
       "acierto": null,
-      "abiertas": 0,
+      "abiertas": 1,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 150
+      "libre": 150.0
     },
     {
       "estilo": "Sin filtro de volumen",
       "metido": 200,
       "ganado": 0,
       "saldo": 200,
-      "rentabilidad": 0,
+      "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
@@ -151,6 +108,55 @@
       "libre": 200
     }
   ],
-  "posiciones": [],
+  "posiciones": [
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Coca-Cola",
+      "entrada": 89.2959,
+      "alerta_baja": null,
+      "alerta_alta": null,
+      "fecha": "2026-12-07"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Visa",
+      "entrada": 402.2293,
+      "alerta_baja": null,
+      "alerta_alta": null,
+      "fecha": "2026-12-07"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Apple",
+      "entrada": 322.5788,
+      "alerta_baja": null,
+      "alerta_alta": null,
+      "fecha": "2026-12-07"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Microsoft",
+      "entrada": 422.6945,
+      "alerta_baja": null,
+      "alerta_alta": null,
+      "fecha": "2026-12-07"
+    },
+    {
+      "estilo": "Comprar en caídas",
+      "accion": "Microsoft",
+      "entrada": 422.6945,
+      "alerta_baja": 388.8789,
+      "alerta_alta": 443.8292,
+      "fecha": "2026-12-07"
+    },
+    {
+      "estilo": "Sin filtro de mercado",
+      "accion": "Coca-Cola",
+      "entrada": 89.2959,
+      "alerta_baja": 84.8311,
+      "alerta_alta": 98.2255,
+      "fecha": "2026-12-07"
+    }
+  ],
   "cerradas": []
 }
