@@ -50,6 +50,54 @@
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "metido": 200,
+      "ganado": 0,
+      "saldo": 200,
+      "rentabilidad": 0,
+      "acierto": null,
+      "abiertas": 0,
+      "cerradas": 0,
+      "comisiones": 0,
+      "tras_impuestos": 0
+    },
+    {
+      "estilo": "Comprar en caídas",
+      "metido": 200,
+      "ganado": 0,
+      "saldo": 200,
+      "rentabilidad": 0,
+      "acierto": null,
+      "abiertas": 0,
+      "cerradas": 0,
+      "comisiones": 0,
+      "tras_impuestos": 0
+    },
+    {
+      "estilo": "Sin filtro de mercado",
+      "metido": 200,
+      "ganado": 0,
+      "saldo": 200,
+      "rentabilidad": 0,
+      "acierto": null,
+      "abiertas": 0,
+      "cerradas": 0,
+      "comisiones": 0,
+      "tras_impuestos": 0
+    },
+    {
+      "estilo": "Sin filtro de volumen",
+      "metido": 200,
+      "ganado": 0,
+      "saldo": 200,
+      "rentabilidad": 0,
+      "acierto": null,
+      "abiertas": 0,
+      "cerradas": 0,
+      "comisiones": 0,
+      "tras_impuestos": 0
     }
   ],
   "posiciones": [],
