@@ -59,6 +59,8 @@ h2{font:700 21px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",s
 .grp-name{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
 .grp-money{font-size:13px;color:var(--muted);text-align:right}
 .grp-money b{color:var(--ink)}
+.grp-desc{padding:0 16px 10px;font-size:13px;color:var(--muted);background:var(--card2);margin-top:-2px}
+.style-desc{font-size:14px;color:var(--muted);margin:0 4px;line-height:1.4}
 .rest{padding:12px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 
 /* La carrera */
@@ -179,6 +181,16 @@ const VAPID_PUBLIC = 'BAXMgovZOZqvNfEjVqWYgKY26MlweeiUeJ1V9uVY03OX2p3QflwAvEb07x
 const ESTILOS = ['Stop fijo', 'Stop que sube', 'Venta por partes', 'Límite de tiempo', 'Comprar y mantener', 'Comprar en caídas', 'Sin filtro de mercado', 'Sin filtro de volumen'];
 const CORTO = {'Stop fijo': 'Stop fijo', 'Stop que sube': 'Sube', 'Venta por partes': 'Por partes', 'Límite de tiempo': 'Tiempo', 'Comprar y mantener': 'Mantener', 'Comprar en caídas': 'Caídas', 'Sin filtro de mercado': 'Sin mercado', 'Sin filtro de volumen': 'Sin volumen'};
 const COLOR = {'Stop fijo': 'var(--s1)', 'Stop que sube': 'var(--s2)', 'Venta por partes': 'var(--s3)', 'Límite de tiempo': 'var(--s4)', 'Comprar y mantener': 'var(--s5)', 'Comprar en caídas': 'var(--s6)', 'Sin filtro de mercado': 'var(--s7)', 'Sin filtro de volumen': 'var(--s8)'};
+const DESC = {
+  'Stop fijo': 'Compra acciones que van subiendo. Vende si baja un 5 % (para cortar la pérdida) o si sube un 10 % (para cobrar la ganancia).',
+  'Stop que sube': 'Compra acciones que van subiendo y no les pone techo. El límite de venta sube con el precio: vende cuando cae un 7 % desde lo más alto.',
+  'Venta por partes': 'Compra acciones que van subiendo. Al ganar un 10 % vende la mitad y asegura algo; la otra mitad sigue mientras siga subiendo.',
+  'Límite de tiempo': 'Como Stop fijo (−5 % / +10 %), pero si en 10 días de bolsa no pasa nada, vende igualmente para no tener el dinero parado.',
+  'Comprar y mantener': 'La referencia: compra y no vende nunca. Cada mes, 50 € en las 4 empresas que mejor van en el último año. Si los demás no le ganan, no compensa complicarse.',
+  'Comprar en caídas': 'Lo contrario: compra acciones buenas que han caído fuerte en poco tiempo, esperando el rebote. Vende con +5 %, con −8 % o a los 10 días.',
+  'Sin filtro de mercado': 'Igual que Stop fijo, pero compra aunque la bolsa en general vaya mal. Sirve para ver si ese filtro protege o hace perder oportunidades.',
+  'Sin filtro de volumen': 'Igual que Stop fijo, pero compra aunque se negocien pocas acciones ese día. Sirve para ver si ese filtro ayuda o solo frena.'
+};
 const TICKER = {apple:'AAPL', microsoft:'MSFT', nvidia:'NVDA', amazon:'AMZN', alphabet:'GOOGL', google:'GOOGL', meta:'META', tesla:'TSLA', jpmorgan:'JPM', visa:'V', 'coca-cola':'KO', 'coca cola':'KO'};
 const MARCA = {AAPL:'#555', MSFT:'#00a4ef', NVDA:'#76b900', AMZN:'#ff9900', GOOGL:'#4285f4', META:'#0866ff', TSLA:'#cc0000', JPM:'#5b3a29', V:'#1a1f71', KO:'#e41e2b'};
 const eur = new Intl.NumberFormat('es-ES', {style: 'currency', currency: 'EUR'});
@@ -247,6 +259,7 @@ function pintar() {
     if (usa) mo.append(document.createTextNode('Usa '), el('b', null, fE(usa)));
     if (typeof s.libre === 'number') mo.append(document.createTextNode((usa ? ' · ' : '') + 'libre '), el('b', null, fE(s.libre)));
     h.append(nm, mo); o.append(h);
+    if (DESC[e]) o.append(el('div', 'grp-desc', DESC[e]));
     for (const x of xs) {
       const r = el('div', 'ticket-row');
       const mid = el('div'); mid.append(el('div', 't-name', x.accion || '—'), el('div', 't-sub', x.motivo || ''));
@@ -297,6 +310,7 @@ function pintarSeg() {
 function pintarDetalle() {
   const d = DATA, box = $('detail'); box.replaceChildren();
   const s = (d.estilos || []).find((x) => x.estilo === elegido) || {};
+  if (DESC[elegido]) box.append(el('p', 'style-desc', DESC[elegido]));
   const stats = el('div', 'stats');
   const stat = (k, v, t) => { const c = el('div', 'stat'); c.append(el('div', 'k', k)); const vv = el('div', 'v num', v); if (t !== undefined) tone(vv, t); c.append(vv); return c; };
   stats.append(stat('Ganado', fE(s.ganado), s.ganado), stat('Aciertos', typeof s.acierto === 'number' ? pct0.format(s.acierto) : '—'), stat('Cerradas', String(s.cerradas ?? 0)),
