@@ -1,7 +1,92 @@
 {
-  "actualizado": "2026-12-07T12:21:49+01:00",
-  "aviso": "Hoy a las 15:30: nada que hacer. El S&P 500 cerró el viernes por debajo de su media de 200 (filtro de mercado). Los 4 estilos empatan a 200 €.",
-  "para_manana": [],
+  "actualizado": "2026-12-07T12:34:35+01:00",
+  "aviso": "Hoy 15:30: Comprar y mantener compra 19 € de cada una de las 10; Microsoft 50 € (Comprar en caídas); Coca-Cola 50 € (Sin filtro de mercado). Todos empatan a 200 €.",
+  "para_manana": [
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Apple",
+      "orden": "Comprar",
+      "importe": 19,
+      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Microsoft",
+      "orden": "Comprar",
+      "importe": 19,
+      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Nvidia",
+      "orden": "Comprar",
+      "importe": 19,
+      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Amazon",
+      "orden": "Comprar",
+      "importe": 19,
+      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Alphabet",
+      "orden": "Comprar",
+      "importe": 19,
+      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Meta",
+      "orden": "Comprar",
+      "importe": 19,
+      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Tesla",
+      "orden": "Comprar",
+      "importe": 19,
+      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "JPMorgan",
+      "orden": "Comprar",
+      "importe": 19,
+      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Visa",
+      "orden": "Comprar",
+      "importe": 19,
+      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Coca-Cola",
+      "orden": "Comprar",
+      "importe": 19,
+      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+    },
+    {
+      "estilo": "Comprar en caídas",
+      "accion": "Microsoft",
+      "orden": "Comprar",
+      "importe": 50,
+      "motivo": "Sobre su media de 200 y RSI 27 (< 30): caída en tendencia larga"
+    },
+    {
+      "estilo": "Sin filtro de mercado",
+      "accion": "Coca-Cola",
+      "orden": "Comprar",
+      "importe": 50,
+      "motivo": "Tendencia al alza, RSI 51 y volumen sobre la media; compra aunque el S&P 500 está bajo su media de 200"
+    }
+  ],
   "estilos": [
     {
       "estilo": "Stop fijo",
@@ -60,7 +145,7 @@
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
-      "comisiones": 0,
+      "comisiones": 10,
       "tras_impuestos": 0
     },
     {
