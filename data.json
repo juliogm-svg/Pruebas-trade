@@ -1,76 +1,34 @@
 {
-  "actualizado": "2026-12-07T12:35:09+01:00",
-  "aviso": "Hoy a las 15:30: Comprar y mantener compra 19 € de cada una de las 10; Microsoft 50 € (Comprar en caídas); Coca-Cola 50 € (Sin filtro de mercado).",
+  "actualizado": "2026-12-07T12:40:35+01:00",
+  "aviso": "Hoy a las 15:30: Coca-Cola 100 € (Mantener + Sin filtro de mercado), Microsoft 100 € (Mantener + Caídas), Visa 50 €, Apple 50 € (Mantener).",
   "para_manana": [
     {
       "estilo": "Comprar y mantener",
-      "accion": "Apple",
+      "accion": "Coca-Cola",
       "orden": "Comprar",
-      "importe": 19,
-      "motivo": "Arranque: 19 € en cada empresa"
-    },
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "Microsoft",
-      "orden": "Comprar",
-      "importe": 19,
-      "motivo": "Arranque: 19 € en cada empresa"
-    },
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "Nvidia",
-      "orden": "Comprar",
-      "importe": 19,
-      "motivo": "Arranque: 19 € en cada empresa"
-    },
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "Amazon",
-      "orden": "Comprar",
-      "importe": 19,
-      "motivo": "Arranque: 19 € en cada empresa"
-    },
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "Alphabet",
-      "orden": "Comprar",
-      "importe": 19,
-      "motivo": "Arranque: 19 € en cada empresa"
-    },
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "Meta",
-      "orden": "Comprar",
-      "importe": 19,
-      "motivo": "Arranque: 19 € en cada empresa"
-    },
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "Tesla",
-      "orden": "Comprar",
-      "importe": 19,
-      "motivo": "Arranque: 19 € en cada empresa"
-    },
-    {
-      "estilo": "Comprar y mantener",
-      "accion": "JPMorgan",
-      "orden": "Comprar",
-      "importe": 19,
-      "motivo": "Arranque: 19 € en cada empresa"
+      "importe": 50,
+      "motivo": "Arranque: de las que más han subido en 12 meses (+35 %)"
     },
     {
       "estilo": "Comprar y mantener",
       "accion": "Visa",
       "orden": "Comprar",
-      "importe": 19,
-      "motivo": "Arranque: 19 € en cada empresa"
+      "importe": 50,
+      "motivo": "Arranque: de las que más han subido en 12 meses (+31 %)"
     },
     {
       "estilo": "Comprar y mantener",
-      "accion": "Coca-Cola",
+      "accion": "Apple",
       "orden": "Comprar",
-      "importe": 19,
-      "motivo": "Arranque: 19 € en cada empresa"
+      "importe": 50,
+      "motivo": "Arranque: de las que más han subido en 12 meses (+23 %)"
+    },
+    {
+      "estilo": "Comprar y mantener",
+      "accion": "Microsoft",
+      "orden": "Comprar",
+      "importe": 50,
+      "motivo": "Arranque: de las que más han subido en 12 meses (+16 %)"
     },
     {
       "estilo": "Comprar en caídas",
@@ -145,7 +103,7 @@
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
-      "comisiones": 10,
+      "comisiones": 0,
       "tras_impuestos": 0
     },
     {
