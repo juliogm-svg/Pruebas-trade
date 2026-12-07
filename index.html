@@ -54,6 +54,12 @@ h2{font:700 21px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",s
 .calm svg{flex:none}
 .calm b{display:block;font-size:17px}
 .calm span{font-size:14px;color:var(--muted)}
+.grp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px 10px;background:var(--card2);border-top:1px solid var(--line)}
+.grp-head:first-child{border-top:0}
+.grp-name{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.grp-money{font-size:13px;color:var(--muted);text-align:right}
+.grp-money b{color:var(--ink)}
+.rest{padding:12px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 
 /* La carrera */
 .race{display:flex;flex-direction:column;gap:18px;padding:18px 16px 14px}
@@ -136,7 +142,7 @@ details[open] summary::after{transform:rotate(-90deg)}
 </section>
 
 <section>
-  <h2>Para mañana</h2>
+  <h2 id="orders-h">Para mañana</h2>
   <div class="card ticket" id="orders"></div>
   <p class="hint">En Trade Republic, a mercado, a partir de las 15:30. Cada estilo es una prueba aparte: con dinero real seguirías solo uno.</p>
 </section>
@@ -144,7 +150,7 @@ details[open] summary::after{transform:rotate(-90deg)}
 <section>
   <h2>La carrera</h2>
   <div class="card race" id="race"></div>
-  <p class="hint">Cada estilo empezó con 200 € y suma 100 € al mes. La bolita marca cuánto gana o pierde, con comisiones descontadas.</p>
+  <p class="hint">Cada estilo empezó con 200 € y suma 200 € al mes. La bolita marca cuánto gana o pierde, con comisiones descontadas.</p>
 </section>
 
 <section>
@@ -159,7 +165,7 @@ details[open] summary::after{transform:rotate(-90deg)}
     <div><span class="dot" style="background:var(--s2)"></span><span><b>Stop que sube.</b> Pon una alerta en el precio de abajo y súbela cada vez que aquí salga uno más alto. Cuando salte, vende todo.</span></div>
     <div><span class="dot" style="background:var(--s3)"></span><span><b>Venta por partes.</b> Al llegar al precio de arriba vende la mitad. La otra mitad sigue como el stop que sube.</span></div>
     <div><span class="dot" style="background:var(--s4)"></span><span><b>Límite de tiempo.</b> Como el stop fijo, y si en 10 sesiones no salta ninguna alerta, aquí saldrá "Vender todo".</span></div>
-    <div><span class="dot" style="background:var(--s5)"></span><span><b>Comprar y mantener.</b> Compra un poco de las 10 empresas y no vendas nunca. Los 100 € de cada mes, con un plan de inversión (sin comisión). Es la referencia a batir.</span></div>
+    <div><span class="dot" style="background:var(--s5)"></span><span><b>Comprar y mantener.</b> Compra 50 € de las 4 empresas que más han subido en el último año y no vendas nunca. Los 200 € de cada mes, igual (4 × 50 €), con un plan de inversión (sin comisión). Es la referencia a batir.</span></div>
     <div><span class="dot" style="background:var(--s6)"></span><span><b>Comprar en caídas.</b> Compra cuando una acción buena ha caído fuerte. Alerta abajo (−8 %) y arriba (+5 %); si en 10 sesiones no salta ninguna, aquí saldrá "Vender todo".</span></div>
     <div><span class="dot" style="background:var(--s7)"></span><span><b>Sin filtro de mercado.</b> Como el stop fijo, pero compra aunque el S&amp;P 500 vaya mal.</span></div>
     <div><span class="dot" style="background:var(--s8)"></span><span><b>Sin filtro de volumen.</b> Como el stop fijo, pero sin mirar el volumen.</span></div>
@@ -214,18 +220,49 @@ function pintar() {
   // Para mañana
   const o = $('orders'); o.replaceChildren();
   const pm = d.para_manana || [];
+  // ¿Hoy o mañana? Si se actualizó hoy antes de las 15:30 (hora de España), las órdenes son para hoy.
+  let paraHoy = false;
+  if (d.actualizado) {
+    const t = new Date(d.actualizado);
+    const f = (o) => t.toLocaleString('es-ES', Object.assign({timeZone: 'Europe/Madrid'}, o));
+    const hoyMad = new Date().toLocaleDateString('es-ES', {timeZone: 'Europe/Madrid'});
+    const hm = parseInt(f({hour: '2-digit', hour12: false}), 10) * 60 + parseInt(f({minute: '2-digit'}), 10);
+    paraHoy = t.toLocaleDateString('es-ES', {timeZone: 'Europe/Madrid'}) === hoyMad && hm < 15 * 60 + 30;
+  }
+  $('orders-h').textContent = paraHoy ? 'Para hoy a las 15:30' : 'Para mañana';
   if (!pm.length) {
     const c = el('div', 'calm');
     c.innerHTML = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="currentColor" opacity=".08"/><path d="M24.5 11.5a9 9 0 1 0 4 11.6 7.5 7.5 0 0 1-4-11.6z" fill="var(--s1)"/></svg>';
-    const t = el('div'); t.append(el('b', null, 'Nada que hacer mañana'), el('span', null, 'Puedes dejar la app tranquila.')); c.append(t); o.append(c);
+    const t = el('div'); t.append(el('b', null, paraHoy ? 'Nada que hacer hoy' : 'Nada que hacer mañana'), el('span', null, 'Puedes dejar la app tranquila.')); c.append(t); o.append(c);
   }
-  for (const x of pm) {
-    const r = el('div', 'ticket-row');
-    const mid = el('div'); mid.append(el('div', 't-name', x.accion || '—'), el('div', 't-sub', x.estilo + (x.motivo ? ' · ' + x.motivo : '')));
-    const right = el('div', 't-right');
-    right.append(el('span', 'tag ' + (x.orden === 'Comprar' ? 'buy' : x.orden === 'Vender la mitad' ? 'half' : 'sell'), x.orden));
-    if (typeof x.importe === 'number') right.append(el('div', 't-amt num', fE(x.importe)));
-    r.append(mono(x.accion), mid, right); o.append(r);
+  // Agrupadas por estilo, con lo que usa y lo que le queda libre
+  const conOrden = ESTILOS.filter((e) => pm.some((x) => x.estilo === e));
+  for (const e of conOrden) {
+    const xs = pm.filter((x) => x.estilo === e);
+    const s = est.find((q) => q.estilo === e) || {};
+    const usa = xs.reduce((a, x) => a + (x.orden === 'Comprar' && typeof x.importe === 'number' ? x.importe : 0), 0);
+    const h = el('div', 'grp-head');
+    const nm = el('div', 'grp-name'); const dt = el('span', 'dot'); dt.style.background = COLOR[e]; nm.append(dt, document.createTextNode(e));
+    const mo = el('div', 'grp-money num');
+    if (usa) mo.append(document.createTextNode('Usa '), el('b', null, fE(usa)));
+    if (typeof s.libre === 'number') mo.append(document.createTextNode((usa ? ' · ' : '') + 'libre '), el('b', null, fE(s.libre)));
+    h.append(nm, mo); o.append(h);
+    for (const x of xs) {
+      const r = el('div', 'ticket-row');
+      const mid = el('div'); mid.append(el('div', 't-name', x.accion || '—'), el('div', 't-sub', x.motivo || ''));
+      const right = el('div', 't-right');
+      right.append(el('span', 'tag ' + (x.orden === 'Comprar' ? 'buy' : x.orden === 'Vender la mitad' ? 'half' : 'sell'), x.orden));
+      if (typeof x.importe === 'number') right.append(el('div', 't-amt num', fE(x.importe)));
+      r.append(mono(x.accion), mid, right); o.append(r);
+    }
+  }
+  if (pm.length) {
+    const otros = ESTILOS.filter((e) => !conOrden.includes(e));
+    if (otros.length) {
+      const libres = otros.map((e) => (est.find((q) => q.estilo === e) || {}).libre).filter((v) => typeof v === 'number');
+      const igual = libres.length === otros.length && libres.every((v) => v === libres[0]);
+      o.append(el('div', 'rest', 'Sin órdenes: ' + otros.map((e) => CORTO[e]).join(', ') + (igual ? ' (' + fE(libres[0]) + ' libres cada uno).' : '.')));
+    }
   }
 
   // Carrera: −10 % … +10 %

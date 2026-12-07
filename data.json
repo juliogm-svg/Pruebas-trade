@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-07T12:40:35+01:00",
+  "actualizado": "2026-12-07T12:46:26+01:00",
   "aviso": "Hoy a las 15:30: Coca-Cola 100 € (Mantener + Sin filtro de mercado), Microsoft 100 € (Mantener + Caídas), Visa 50 €, Apple 50 € (Mantener).",
   "para_manana": [
     {
@@ -56,7 +56,8 @@
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
-      "tras_impuestos": 0
+      "tras_impuestos": 0,
+      "libre": 200
     },
     {
       "estilo": "Stop que sube",
@@ -68,7 +69,8 @@
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
-      "tras_impuestos": 0
+      "tras_impuestos": 0,
+      "libre": 200
     },
     {
       "estilo": "Venta por partes",
@@ -80,7 +82,8 @@
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
-      "tras_impuestos": 0
+      "tras_impuestos": 0,
+      "libre": 200
     },
     {
       "estilo": "Límite de tiempo",
@@ -92,7 +95,8 @@
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
-      "tras_impuestos": 0
+      "tras_impuestos": 0,
+      "libre": 200
     },
     {
       "estilo": "Comprar y mantener",
@@ -104,7 +108,8 @@
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
-      "tras_impuestos": 0
+      "tras_impuestos": 0,
+      "libre": 0
     },
     {
       "estilo": "Comprar en caídas",
@@ -116,7 +121,8 @@
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
-      "tras_impuestos": 0
+      "tras_impuestos": 0,
+      "libre": 150
     },
     {
       "estilo": "Sin filtro de mercado",
@@ -128,7 +134,8 @@
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
-      "tras_impuestos": 0
+      "tras_impuestos": 0,
+      "libre": 150
     },
     {
       "estilo": "Sin filtro de volumen",
@@ -140,7 +147,8 @@
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
-      "tras_impuestos": 0
+      "tras_impuestos": 0,
+      "libre": 200
     }
   ],
   "posiciones": [],
