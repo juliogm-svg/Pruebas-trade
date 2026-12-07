@@ -1,76 +1,76 @@
 {
-  "actualizado": "2026-12-07T12:34:35+01:00",
-  "aviso": "Hoy 15:30: Comprar y mantener compra 19 € de cada una de las 10; Microsoft 50 € (Comprar en caídas); Coca-Cola 50 € (Sin filtro de mercado). Todos empatan a 200 €.",
+  "actualizado": "2026-12-07T12:35:09+01:00",
+  "aviso": "Hoy a las 15:30: Comprar y mantener compra 19 € de cada una de las 10; Microsoft 50 € (Comprar en caídas); Coca-Cola 50 € (Sin filtro de mercado).",
   "para_manana": [
     {
       "estilo": "Comprar y mantener",
       "accion": "Apple",
       "orden": "Comprar",
       "importe": 19,
-      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+      "motivo": "Arranque: 19 € en cada empresa"
     },
     {
       "estilo": "Comprar y mantener",
       "accion": "Microsoft",
       "orden": "Comprar",
       "importe": 19,
-      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+      "motivo": "Arranque: 19 € en cada empresa"
     },
     {
       "estilo": "Comprar y mantener",
       "accion": "Nvidia",
       "orden": "Comprar",
       "importe": 19,
-      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+      "motivo": "Arranque: 19 € en cada empresa"
     },
     {
       "estilo": "Comprar y mantener",
       "accion": "Amazon",
       "orden": "Comprar",
       "importe": 19,
-      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+      "motivo": "Arranque: 19 € en cada empresa"
     },
     {
       "estilo": "Comprar y mantener",
       "accion": "Alphabet",
       "orden": "Comprar",
       "importe": 19,
-      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+      "motivo": "Arranque: 19 € en cada empresa"
     },
     {
       "estilo": "Comprar y mantener",
       "accion": "Meta",
       "orden": "Comprar",
       "importe": 19,
-      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+      "motivo": "Arranque: 19 € en cada empresa"
     },
     {
       "estilo": "Comprar y mantener",
       "accion": "Tesla",
       "orden": "Comprar",
       "importe": 19,
-      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+      "motivo": "Arranque: 19 € en cada empresa"
     },
     {
       "estilo": "Comprar y mantener",
       "accion": "JPMorgan",
       "orden": "Comprar",
       "importe": 19,
-      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+      "motivo": "Arranque: 19 € en cada empresa"
     },
     {
       "estilo": "Comprar y mantener",
       "accion": "Visa",
       "orden": "Comprar",
       "importe": 19,
-      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+      "motivo": "Arranque: 19 € en cada empresa"
     },
     {
       "estilo": "Comprar y mantener",
       "accion": "Coca-Cola",
       "orden": "Comprar",
       "importe": 19,
-      "motivo": "Compra inicial: 19 € de cada empresa (+1 € de comisión)"
+      "motivo": "Arranque: 19 € en cada empresa"
     },
     {
       "estilo": "Comprar en caídas",
