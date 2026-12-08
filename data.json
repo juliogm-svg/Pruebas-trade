@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-07T23:00:42+01:00",
-  "aviso": "Nada que hacer mañana. Hoy se hicieron las 6 compras previstas; aún ningún estilo gana (Comprar y mantener −0,9 %, los demás 0 %).",
+  "actualizado": "2026-12-08T23:10:00+01:00",
+  "aviso": "Nada que hacer mañana. S&P 500 aún bajo su media de 200 y volumen flojo: sin compras. Ningún estilo gana aún (7 en 0 %, Comprar y mantener −0,6 %).",
   "para_manana": [],
   "estilos": [
     {
@@ -58,14 +58,14 @@
     {
       "estilo": "Comprar y mantener",
       "metido": 200,
-      "ganado": -1.87,
-      "saldo": 198.13,
-      "rentabilidad": -0.0094,
+      "ganado": -1.15,
+      "saldo": 198.85,
+      "rentabilidad": -0.0058,
       "acierto": null,
       "abiertas": 4,
       "cerradas": 0,
       "comisiones": 4,
-      "tras_impuestos": -1.87,
+      "tras_impuestos": -1.15,
       "libre": 0
     },
     {
