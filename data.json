@@ -1,7 +1,22 @@
 {
-  "actualizado": "2026-12-17T22:52:06+01:00",
-  "aviso": "Nada que hacer mañana. S&P 500 sube a 7.197 pero sigue bajo su media de 200; sin cierres fiables de cada acción: sin cambios. Mejor: 7 estilos en 0 %.",
-  "para_manana": [],
+  "actualizado": "2026-12-18T23:30:00+01:00",
+  "aviso": "El lunes: comprar Meta 50 € y Tesla 50 € (Sin filtro de mercado). S&P 500 sigue bajo su media de 200: los demás no compran. Mejor: 7 estilos en 0 %.",
+  "para_manana": [
+    {
+      "estilo": "Sin filtro de mercado",
+      "accion": "Meta",
+      "orden": "Comprar",
+      "importe": 50,
+      "motivo": "Tendencia al alza (712,46 $ > media 50 > media 200), RSI 64, volumen 19,6 M > media 15,9 M. Compra aunque el S&P 500 esté bajo su media de 200."
+    },
+    {
+      "estilo": "Sin filtro de mercado",
+      "accion": "Tesla",
+      "orden": "Comprar",
+      "importe": 50,
+      "motivo": "Tendencia al alza (393,33 $ > media 50 > media 200), RSI 55, volumen 56,8 M > media 38,0 M. Compra aunque el S&P 500 esté bajo su media de 200."
+    }
+  ],
   "estilos": [
     {
       "estilo": "Stop fijo",
@@ -58,14 +73,14 @@
     {
       "estilo": "Comprar y mantener",
       "metido": 200,
-      "ganado": -1.15,
-      "saldo": 198.85,
-      "rentabilidad": -0.0058,
+      "ganado": -4.57,
+      "saldo": 195.43,
+      "rentabilidad": -0.0228,
       "acierto": null,
       "abiertas": 4,
       "cerradas": 0,
       "comisiones": 4,
-      "tras_impuestos": -1.15,
+      "tras_impuestos": -4.57,
       "libre": 0
     },
     {
@@ -92,7 +107,7 @@
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 150.0
+      "libre": 50.0
     },
     {
       "estilo": "Sin filtro de volumen",
