@@ -1,20 +1,19 @@
 {
-  "actualizado": "2026-12-18T23:30:00+01:00",
-  "aviso": "El lunes: comprar Meta 50 € y Tesla 50 € (Sin filtro de mercado). S&P 500 sigue bajo su media de 200: los demás no compran. Mejor: 7 estilos en 0 %.",
+  "actualizado": "2026-12-21T23:40:00+01:00",
+  "aviso": "Mañana: vender Microsoft (Comprar en caídas, 10 sesiones) y comprar Tesla 50 € (Sin filtro de mercado). Meta comprada hoy. Los demás no compran: S&P bajo su media de 200.",
   "para_manana": [
     {
-      "estilo": "Sin filtro de mercado",
-      "accion": "Meta",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Tendencia al alza (712,46 $ > media 50 > media 200), RSI 64, volumen 19,6 M > media 15,9 M. Compra aunque el S&P 500 esté bajo su media de 200."
+      "estilo": "Comprar en caídas",
+      "accion": "Microsoft",
+      "orden": "Vender todo",
+      "motivo": "Se cumplen 10 sesiones desde la compra (7/12) sin tocar el stop (−8 %) ni el objetivo (+5 %): se vende a la apertura."
     },
     {
       "estilo": "Sin filtro de mercado",
       "accion": "Tesla",
       "orden": "Comprar",
       "importe": 50,
-      "motivo": "Tendencia al alza (393,33 $ > media 50 > media 200), RSI 55, volumen 56,8 M > media 38,0 M. Compra aunque el S&P 500 esté bajo su media de 200."
+      "motivo": "Orden del 18/12 (tendencia al alza, RSI 55, volumen alto). Hoy no hubo un precio de apertura fiable de Tesla, así que se compra en la próxima apertura."
     }
   ],
   "estilos": [
@@ -103,11 +102,11 @@
       "saldo": 200,
       "rentabilidad": 0.0,
       "acierto": null,
-      "abiertas": 1,
+      "abiertas": 2,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 50.0
+      "libre": 50.03
     },
     {
       "estilo": "Sin filtro de volumen",
@@ -157,20 +156,20 @@
       "fecha": "2026-12-07"
     },
     {
-      "estilo": "Comprar en caídas",
-      "accion": "Microsoft",
-      "entrada": 422.6945,
-      "alerta_baja": 388.8789,
-      "alerta_alta": 443.8292,
-      "fecha": "2026-12-07"
-    },
-    {
       "estilo": "Sin filtro de mercado",
       "accion": "Coca-Cola",
       "entrada": 89.2959,
       "alerta_baja": 84.8311,
       "alerta_alta": 98.2255,
       "fecha": "2026-12-07"
+    },
+    {
+      "estilo": "Sin filtro de mercado",
+      "accion": "Meta",
+      "entrada": 678.0483,
+      "alerta_baja": 644.1459,
+      "alerta_alta": 745.8531,
+      "fecha": "2026-12-21"
     }
   ],
   "cerradas": []
