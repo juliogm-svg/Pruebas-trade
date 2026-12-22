@@ -1,21 +1,7 @@
 {
-  "actualizado": "2026-12-21T23:40:00+01:00",
-  "aviso": "Mañana: vender Microsoft (Comprar en caídas, 10 sesiones) y comprar Tesla 50 € (Sin filtro de mercado). Meta comprada hoy. Los demás no compran: S&P bajo su media de 200.",
-  "para_manana": [
-    {
-      "estilo": "Comprar en caídas",
-      "accion": "Microsoft",
-      "orden": "Vender todo",
-      "motivo": "Se cumplen 10 sesiones desde la compra (7/12) sin tocar el stop (−8 %) ni el objetivo (+5 %): se vende a la apertura."
-    },
-    {
-      "estilo": "Sin filtro de mercado",
-      "accion": "Tesla",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Orden del 18/12 (tendencia al alza, RSI 55, volumen alto). Hoy no hubo un precio de apertura fiable de Tesla, así que se compra en la próxima apertura."
-    }
-  ],
+  "actualizado": "2026-12-22T22:59:05+01:00",
+  "aviso": "Nada que hacer mañana. Hoy: vendida Microsoft (Comprar en caídas, −1,11 €) y comprada Tesla 50 € (Sin filtro de mercado). Ninguno ha ganado aún en cerradas.",
+  "para_manana": [],
   "estilos": [
     {
       "estilo": "Stop fijo",
@@ -72,28 +58,28 @@
     {
       "estilo": "Comprar y mantener",
       "metido": 200,
-      "ganado": -4.57,
-      "saldo": 195.43,
-      "rentabilidad": -0.0228,
+      "ganado": -3.94,
+      "saldo": 196.06,
+      "rentabilidad": -0.0197,
       "acierto": null,
       "abiertas": 4,
       "cerradas": 0,
       "comisiones": 4,
-      "tras_impuestos": -4.57,
+      "tras_impuestos": -3.94,
       "libre": 0
     },
     {
       "estilo": "Comprar en caídas",
       "metido": 200,
-      "ganado": 0,
-      "saldo": 200,
-      "rentabilidad": 0.0,
-      "acierto": null,
-      "abiertas": 1,
-      "cerradas": 0,
-      "comisiones": 0,
-      "tras_impuestos": 0,
-      "libre": 150.0
+      "ganado": -1.11,
+      "saldo": 198.89,
+      "rentabilidad": -0.0055,
+      "acierto": 0.0,
+      "abiertas": 0,
+      "cerradas": 1,
+      "comisiones": 2,
+      "tras_impuestos": -1.11,
+      "libre": 198.89
     },
     {
       "estilo": "Sin filtro de mercado",
@@ -102,11 +88,11 @@
       "saldo": 200,
       "rentabilidad": 0.0,
       "acierto": null,
-      "abiertas": 2,
+      "abiertas": 3,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 50.03
+      "libre": 50.04
     },
     {
       "estilo": "Sin filtro de volumen",
@@ -170,7 +156,25 @@
       "alerta_baja": 644.1459,
       "alerta_alta": 745.8531,
       "fecha": "2026-12-21"
+    },
+    {
+      "estilo": "Sin filtro de mercado",
+      "accion": "Tesla",
+      "entrada": 362.7541,
+      "alerta_baja": 344.6164,
+      "alerta_alta": 399.0295,
+      "fecha": "2026-12-22"
     }
   ],
-  "cerradas": []
+  "cerradas": [
+    {
+      "estilo": "Comprar en caídas",
+      "accion": "Microsoft",
+      "entrada": 422.6945,
+      "salida": 430.238,
+      "resultado": -1.11,
+      "pct": -0.0221,
+      "fecha_salida": "2026-12-22"
+    }
+  ]
 }
