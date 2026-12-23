@@ -39,6 +39,9 @@ button.row{cursor:pointer}.row b{font-weight:650}.row small,.sm{font-size:13px;c
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:16px;height:3px;border-radius:2px;display:block}
 .chart{touch-action:pan-y;display:block;width:100%;height:auto;overflow:visible}.chart text{font:12px -apple-system,Inter,sans-serif;fill:var(--muted)}
 .read{font-size:13px;color:var(--muted);min-height:19px}
+.meta{position:relative;height:8px;border-radius:4px;background:var(--card2);margin-top:4px}.meta i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--c1)}.meta u{position:absolute;left:50%;top:-3px;width:2px;height:14px;background:var(--muted)}
+.hitos{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-4px}.hitos span:nth-child(2){text-align:center}.hitos span:last-child{text-align:right}
+#fin details p{font-size:14px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.facts div{background:var(--card2);border-radius:14px;padding:11px 12px}.facts b{display:block;font-size:19px;letter-spacing:-.01em}.facts span{font-size:13px;color:var(--muted);line-height:1.3;display:block}
 .bar{height:8px;border-radius:4px;background:var(--card2);position:relative;margin-top:7px;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px}
 details summary{cursor:pointer;font-weight:650;min-height:28px}details p{margin-top:10px;color:var(--muted);font-size:15px}details p b{color:var(--ink)}
@@ -58,6 +61,8 @@ textarea{width:100%;min-height:90px;font:12px/1.35 ui-monospace,Menlo,monospace;
   <h2>Cómo van</h2>
   <section class="card" id="van"></section>
   <section class="card"><div class="legend" id="leg"></div><div id="g-hoy"></div></section>
+  <h2>¿Qué hago al final?</h2>
+  <section class="card" id="fin"></section>
   <section class="card" id="avisos-sec" hidden><b>Avisos en este iPhone</b><p class="muted small" id="avisos-txt"></p><button class="primary" id="avisos-btn" hidden>Activar avisos</button>
     <div id="avisos-code" class="code" hidden><p class="small">Copia este código y pégalo en el chat con Claude. Solo hace falta una vez.</p><textarea id="sub-json" readonly aria-label="Código de avisos"></textarea><button class="ghost" id="copy-btn">Copiar código</button></div></section>
 </div>
@@ -150,6 +155,34 @@ function pintarHoy() {
   leyenda($('leg'), ss); grafica($('g-hoy'), V.estilos[0].curva.map((x) => x[0]), ss, (v) => pc.format(v), 'Ganancia o pérdida de cada cartera');
 }
 
+// Decisión final: reglas fijadas el 23/12/2026, antes de ver los resultados
+const INI = '2026-12-07', MITAD = '2027-06-07', FIN = '2027-12-07', FONDOS = ['Fondo mundial', 'Fondo S&P 500'];
+const caida = (s) => { let n = 1, mx = 1, p = 0; s.curva.forEach((x, i) => { if (i) { const a = s.curva[i - 1]; n *= x[1] / (a[1] + x[2] - a[2]); } mx = Math.max(mx, n); p = Math.min(p, n / mx - 1); }); return p; };
+function pintarFin() {
+  const f = $('fin'), hoy = V.sesion, acabada = hoy >= FIN, media = hoy >= MITAD;
+  // Pasada la fecha final, el resultado se queda en el de ese día
+  const E = V.estilos.map((s) => { const curva = s.curva.filter((x) => x[0] <= FIN); return {estilo: s.estilo, curva, valor: curva[curva.length - 1][1]}; });
+  const fs = E.filter((s) => FONDOS.includes(s.estilo)), top = fs.reduce((a, b) => b.valor > a.valor ? b : a);
+  const mias = E.filter((s) => !FONDOS.includes(s.estilo)), peor = Math.min(...fs.map(caida));
+  const ev = mias.map((s) => ({s, dif: s.valor - top.valor, gana: s.valor > top.valor, calma: caida(s) >= peor - .1}));
+  const ok = ev.filter((x) => x.gana && x.calma).sort((a, b) => b.dif - a.dif);
+  f.replaceChildren();
+  f.append(el('span', 'small muted', acabada ? 'Resultado de la prueba' : 'Si la prueba acabara hoy'), el('div', 'big', ok.length ? `${ok[0].s.estilo}, con una parte pequeña` : 'Fondo cada mes y listo'));
+  const meses = Math.max(0, Math.round((D(FIN) - D(hoy)) / (30.44 * 864e5)));
+  f.append(el('p', 'muted', acabada ? (ok.length ? 'Ha ganado a los dos fondos sin caer mucho más. Un año bueno puede ser suerte: el resto, en el fondo.' : 'Ninguna cartera ha compensado el lío de elegir acciones.')
+    : media ? `Quedan unos ${meses} meses. Ya da una pista, pero no decidas todavía.` : `Quedan unos ${meses} meses. Es pronto: esto cambiará muchas veces.`));
+  const m = el('div', 'meta'), i = el('i'); i.style.width = Math.max(1, Math.min(100, (D(hoy) - D(INI)) / (D(FIN) - D(INI)) * 100)) + '%'; m.append(i, el('u')); f.append(m);
+  const h = el('div', 'hitos'); h.append(el('span', null, 'Dic 2026'), el('span', null, 'Jun 2027: repaso'), el('span', null, 'Dic 2027: decides')); f.append(h);
+  const l = el('div'); for (const x of ev) l.append(fila('div', punto(COL[x.s.estilo]), medio(x.s.estilo, x.gana ? (x.calma ? 'Gana a los fondos' : 'Gana, pero cae demasiado') : `Va por detrás del ${top.estilo}`), signo(el('b', 'num', eurS.format(x.dif)), x.dif))); f.append(l);
+  const d = el('details'); d.append(el('summary', null, 'Cómo se decide')); const P = (a, b) => { const p = el('p'); p.append(el('b', null, a + ' '), b); d.append(p); };
+  P('A los 6 meses:', 'solo un repaso. ¿Funciona bien la app? ¿Has entendido las compras? ¿Te has puesto nervioso con las bajadas? No se elige ganadora.');
+  P('A los 12 meses:', 'una cartera de acciones solo pasa si acaba con más dinero que los dos fondos y su peor caída no es más de 10 puntos peor que la de ellos.');
+  P('Si ninguna pasa:', 'la conclusión es el fondo cada mes. Es un buen resultado: te ahorras tiempo y comisiones.');
+  P('Si alguna pasa:', 'la conclusión es el fondo como base y esa cartera solo con una parte pequeña, que puedas permitirte perder.');
+  P('Por qué no fiarse de un año:', 'de 2011 a 2025, Stop fijo ganó al fondo mundial en 5 de 15 años y aun así acabó con bastante menos dinero.');
+  d.append(el('p', null, 'Las reglas se fijaron el 23 de diciembre de 2026 para no cambiarlas según convenga. No tienen en cuenta tu situación personal.')); f.append(d);
+}
+
 function pintarCarteras() {
   $('elige').replaceChildren(...V.estilos.map((s) => { const b = fila('button', punto(COL[s.estilo]), medio(s.estilo), dcha(eur.format(s.valor)), el('span', 'go', s.estilo === cual ? '●' : '○')); b.setAttribute('aria-pressed', s.estilo === cual); b.onclick = () => { cual = s.estilo; pintarCarteras(); }; return b; }));
   const s = V.estilos.find((x) => x.estilo === cual), d = $('det'); d.replaceChildren();
@@ -205,7 +238,7 @@ function ir(v) { for (const x of ['hoy', 'cartera', 'lab']) $('v-' + x).hidden =
 for (const b of document.querySelectorAll('nav button')) b.onclick = () => ir(b.dataset.v);
 const pedir = async (u) => { const r = await fetch(u + '?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); };
 async function cargar() {
-  try { V = await pedir('datos.json'); pintarHoy(); pintarCarteras(); } catch (e) { if (!V) $('fecha').textContent = 'No se han podido cargar los datos. Cierra la app y vuelve a abrirla.'; }
+  try { V = await pedir('datos.json'); pintarHoy(); pintarFin(); pintarCarteras(); } catch (e) { if (!V) $('fecha').textContent = 'No se han podido cargar los datos. Cierra la app y vuelve a abrirla.'; }
   if (!H) try { H = await pedir('historico.json'); pintarLab(); } catch (e) { $('res').textContent = 'No se ha podido cargar la prueba histórica.'; }
 }
 
