@@ -1,0 +1,30 @@
+name: Prueba histórica
+
+on:
+  push:
+    branches: [main]
+    paths: ['motor/**', '.github/workflows/historico.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: historico
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas yfinance
+      - run: python motor/test_motor.py
+      - run: python motor/historico.py | tee historico.log
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historico.json
+          git diff --cached --quiet || { git commit -m "Resultados de la prueba histórica"; git pull --rebase; git push; }
