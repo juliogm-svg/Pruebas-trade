@@ -12,334 +12,201 @@
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <style>
-/* IDEA: una app de bolsa del iPhone. Una "carrera" entre los cuatro estilos es la imagen principal. */
-:root{
-  --bg:#f2f2f7;--card:#ffffff;--card2:#f7f7fa;--ink:#0b0b0f;--muted:#6e6e76;--line:rgba(60,60,67,.14);
-  --up:#1f9d55;--down:#e5383b;--warn:#c27c00;
-  --s1:#0a84ff;--s2:#2bb24c;--s3:#ff9500;--s4:#a550e0;--s5:#8e8e93;--s6:#ff2d55;--s7:#30b0c7;--s8:#a2845e;
-  --r:22px;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
-}
-@media (prefers-color-scheme:dark){:root{
-  --bg:#000;--card:#141416;--card2:#1c1c1f;--ink:#f5f5f7;--muted:#8e8e95;--line:rgba(255,255,255,.1);
-  --up:#32d74b;--down:#ff453a;--warn:#ffd60a;--s1:#409cff;--s2:#32d74b;--s3:#ff9f0a;--s4:#bf5af2;--s5:#aeaeb2;--s6:#ff375f;--s7:#40c8e0;--s8:#ac8e68;--shadow:none}}
+:root{--bg:#f2f2f7;--card:#fff;--card2:#efeff4;--ink:#0b0b0f;--muted:#63636b;--line:rgba(60,60,67,.15);--up:#16803f;--down:#d02529;--warn:#8f5a00;
+  --c1:#0070e0;--c2:#d9480f;--c3:#7d3fc0;--c4:#5f6672;--on:#fff;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#151517;--card2:#242428;--ink:#f5f5f7;--muted:#9c9ca4;--line:rgba(255,255,255,.13);--up:#32d74b;--down:#ff6961;--warn:#ffd60a;
+  --c1:#4aa3ff;--c2:#ff9252;--c3:#c08bff;--c4:#a5abb6;--on:#06101c;--shadow:none}}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;
-  font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:22px;
-  padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 36px) max(16px,env(safe-area-inset-left,0px))}
-.top{display:flex;flex-direction:column;gap:2px;padding:6px 4px 0}
-.eyebrow{font-size:13px;color:var(--muted);font-weight:600}
-h1{font:800 34px/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;letter-spacing:-.025em;margin:0}
-.lede{font-size:16px;color:var(--muted);margin:6px 0 0}
-h2{font:700 21px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;letter-spacing:-.01em;margin:0 4px 10px}
-.hint{font-size:13px;color:var(--muted);margin:8px 4px 0}
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
-.num{font-variant-numeric:tabular-nums}
-.up{color:var(--up)}.down{color:var(--down)}
-
-/* Para mañana */
-.ticket{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
-.ticket-row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
-.ticket-row:first-child{border-top:0}
-.mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;letter-spacing:-.02em}
-.t-name{font-weight:700;font-size:17px}
-.t-sub{font-size:13px;color:var(--muted);margin-top:1px}
-.t-right{text-align:right}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.tag.buy{background:color-mix(in srgb,var(--up) 15%,transparent);color:var(--up)}
-.tag.sell{background:color-mix(in srgb,var(--down) 15%,transparent);color:var(--down)}
-.tag.half{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
-.t-amt{font-weight:700;font-size:15px;margin-top:4px}
-.calm{display:flex;align-items:center;gap:14px;padding:18px 16px}
-.calm svg{flex:none}
-.calm b{display:block;font-size:17px}
-.calm span{font-size:14px;color:var(--muted)}
-.grp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px 10px;background:var(--card2);border-top:1px solid var(--line)}
-.grp-head:first-child{border-top:0}
-.grp-name{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
-.grp-money{font-size:13px;color:var(--muted);text-align:right}
-.grp-money b{color:var(--ink)}
-.grp-desc{padding:0 16px 10px;font-size:13px;color:var(--muted);background:var(--card2);margin-top:-2px}
-.style-desc{font-size:14px;color:var(--muted);margin:0 4px;line-height:1.4}
-.rest{padding:12px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-
-/* La carrera */
-.race{display:flex;flex-direction:column;gap:18px;padding:18px 16px 14px}
-.lane-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.lane-name{font-weight:650;font-size:15px;display:flex;align-items:center;gap:8px}
-.dot{width:10px;height:10px;border-radius:50%;flex:none}
-.lane-val{font-weight:700;font-size:20px;letter-spacing:-.01em;white-space:nowrap}
-.lane-val small{font-size:13px;font-weight:600;margin-left:6px}
-.track{position:relative;height:28px;margin-top:6px}
-.track::before{content:"";position:absolute;left:0;right:0;top:13px;height:3px;border-radius:2px;background:var(--line)}
-.track .mid{position:absolute;left:50%;top:5px;width:2px;height:19px;background:var(--muted);opacity:.35;border-radius:1px}
-.track .run{position:absolute;top:13px;height:3px;border-radius:2px}
-.track .runner{position:absolute;top:4px;width:21px;height:21px;margin-left:-10.5px;border-radius:50%;border:3px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:2px 0 0}
-@media (prefers-reduced-motion:no-preference){.track .runner,.track .run{transition:left .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1)}}
-
-/* Pestañas de estilo */
-.seg{display:flex;gap:4px;background:var(--card2);border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
-.seg::-webkit-scrollbar{display:none}
-.seg button{flex:1 0 auto;border:0;background:transparent;color:var(--muted);font:600 14px/1 inherit;padding:10px 12px;border-radius:10px;min-height:38px;white-space:nowrap}
-.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.detail{display:flex;flex-direction:column;gap:14px;margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:12px 12px 10px}
-.stat .k{font-size:12px;color:var(--muted);font-weight:600}
-.stat .v{font-size:19px;font-weight:700;margin-top:2px;letter-spacing:-.01em;white-space:nowrap}
-
-/* Listas */
-.list{padding:0;overflow:hidden}
-.item{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:13px 16px;border-top:1px solid var(--line)}
-.item:first-child{border-top:0}
-.i-title{font-weight:650;font-size:16px}
-.i-sub{font-size:13px;color:var(--muted)}
-.i-right{text-align:right;font-size:14px}
-.range{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:13px;font-weight:600;white-space:nowrap}
-.range i{display:block;width:26px;height:3px;border-radius:2px;background:var(--line)}
-.empty{padding:20px 16px;color:var(--muted);font-size:15px;text-align:center}
-.sub-h{font-size:13px;font-weight:700;color:var(--muted);text-transform:none;margin:4px 4px -6px}
-
-/* Avisos y ayuda */
-.notice{display:flex;flex-direction:column;gap:10px}
-.notice b{font-size:16px}
-.notice p{margin:0;color:var(--muted);font-size:14px}
-.code:not([hidden]){display:flex;flex-direction:column;gap:8px}
-button.primary,button.ghost{font:600 15px/1 inherit;border:0;border-radius:14px;padding:13px 16px;min-height:46px}
-button.primary{background:var(--s1);color:#fff}
-button.ghost{background:var(--card2);color:var(--ink)}
-textarea{width:100%;min-height:90px;font:11px/1.35 ui-monospace,Menlo,monospace;background:var(--card2);color:var(--ink);border:0;border-radius:12px;padding:10px}
-details{padding:0;overflow:hidden}
-details summary{list-style:none;cursor:pointer;padding:16px;font-weight:650;display:flex;justify-content:space-between;align-items:center}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:"›";font-size:22px;color:var(--muted);transform:rotate(90deg);transition:transform .2s}
-details[open] summary::after{transform:rotate(-90deg)}
-.help{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
-.help div{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14px;color:var(--muted)}
-.help div b{color:var(--ink)}
-.help .dot{margin-top:5px}
-.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:-6px}
-.err{color:var(--down)}
-@media (max-width:360px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:30px}}
+html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;font:16px/1.42 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 104px)}
+.view{display:flex;flex-direction:column;gap:14px}.view[hidden],[hidden]{display:none!important}
+h1{font-size:32px;line-height:1.1;letter-spacing:-.025em;margin:0 4px;font-weight:800}
+h2{font-size:20px;line-height:1.2;margin:14px 4px -2px;font-weight:700}
+p{margin:0}.muted{color:var(--muted)}.small{font-size:14px}.intro{color:var(--muted);margin:-6px 4px 0}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:12px}
+.num{font-variant-numeric:tabular-nums}.up{color:var(--up)}.down{color:var(--down)}
+.big{font-size:27px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.row{display:flex;align-items:center;gap:12px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:12px 0;width:100%;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:2px}.row:last-child{padding-bottom:2px}.row .m{flex:1}.row .r{text-align:right;white-space:nowrap}
+button.row{cursor:pointer}.row b{font-weight:650}.row small,.sm{font-size:13px;color:var(--muted);display:block}
+.row small.up{color:var(--up)}.row small.down{color:var(--down)}#van,#elige{gap:0}details.card{display:block}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}.go{color:var(--muted);font-size:20px;line-height:1}
+.tag{font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--card2);white-space:nowrap}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:none;color:var(--ink);font:600 14px/1.2 inherit;font-family:inherit;font-size:14px;min-height:44px;padding:6px 4px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--c1);color:var(--on)}
+.q{display:flex;flex-direction:column;gap:6px}.q>span{font-weight:650;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:16px;height:3px;border-radius:2px;display:block}
+.chart{touch-action:pan-y;display:block;width:100%;height:auto;overflow:visible}.chart text{font:12px -apple-system,Inter,sans-serif;fill:var(--muted)}
+.read{font-size:13px;color:var(--muted);min-height:19px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.facts div{background:var(--card2);border-radius:14px;padding:11px 12px}.facts b{display:block;font-size:19px;letter-spacing:-.01em}.facts span{font-size:13px;color:var(--muted);line-height:1.3;display:block}
+.bar{height:8px;border-radius:4px;background:var(--card2);position:relative;margin-top:7px;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+details summary{cursor:pointer;font-weight:650;min-height:28px}details p{margin-top:10px;color:var(--muted);font-size:15px}details p b{color:var(--ink)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 10px calc(env(safe-area-inset-bottom,0px) + 6px);z-index:5}
+nav div{max-width:640px;margin:auto;display:flex}nav button{flex:1;border:0;background:none;color:var(--muted);font:600 12px/1.2 inherit;font-family:inherit;font-size:12px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+nav button[aria-current=page]{color:var(--c1)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.primary,.ghost{font:600 15px/1.2 inherit;font-family:inherit;border:0;border-radius:14px;padding:13px 16px;min-height:46px}.primary{background:var(--c1);color:var(--on)}.ghost{background:var(--card2);color:var(--ink)}
+textarea{width:100%;min-height:90px;font:12px/1.35 ui-monospace,Menlo,monospace;background:var(--card2);color:var(--ink);border:0;border-radius:12px;padding:10px}.code{display:flex;flex-direction:column;gap:8px}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px}.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
 </style>
 </head>
 <body>
 <main>
-<header class="top">
-  <span class="eyebrow" id="updated">&nbsp;</span>
-  <h1>Bolsa de prueba</h1>
-  <p class="lede" id="lede">Cargando…</p>
-</header>
+<div class="view" id="v-hoy">
+  <h1>Hoy</h1><p class="intro" id="fecha">Cargando…</p>
+  <section class="card" id="hacer"></section>
+  <h2>Cómo van</h2>
+  <section class="card" id="van"></section>
+  <section class="card"><div class="legend" id="leg"></div><div id="g-hoy"></div></section>
+  <section class="card" id="avisos-sec" hidden><b>Avisos en este iPhone</b><p class="muted small" id="avisos-txt"></p><button class="primary" id="avisos-btn" hidden>Activar avisos</button>
+    <div id="avisos-code" class="code" hidden><p class="small">Copia este código y pégalo en el chat con Claude. Solo hace falta una vez.</p><textarea id="sub-json" readonly aria-label="Código de avisos"></textarea><button class="ghost" id="copy-btn">Copiar código</button></div></section>
+</div>
 
-<section class="card notice" id="avisos-sec" hidden>
-  <b>Avisos en este iPhone</b>
-  <p id="avisos-txt"></p>
-  <button class="primary" id="avisos-btn" hidden>Activar avisos</button>
-  <div id="avisos-code" class="code" hidden>
-    <p>Copia este código y pégalo en el chat con Claude. Solo hace falta una vez.</p>
-    <textarea id="sub-json" readonly></textarea>
-    <button class="ghost" id="copy-btn">Copiar código</button>
-  </div>
-</section>
+<div class="view" id="v-cartera" hidden>
+  <h1>Carteras</h1><p class="intro">Cada una empezó con 200 € y suma 200 € al mes.</p>
+  <div class="card" id="elige"></div><div id="det" class="view"></div>
+</div>
 
-<section>
-  <h2 id="orders-h">Para mañana</h2>
-  <div class="card ticket" id="orders"></div>
-  <p class="hint">En Trade Republic, a mercado, a partir de las 15:30. Cada estilo es una prueba aparte: con dinero real seguirías solo uno.</p>
-</section>
-
-<section>
-  <h2>La carrera</h2>
-  <div class="card race" id="race"></div>
-  <p class="hint">Cada estilo empezó con 200 € y suma 200 € al mes. La bolita marca cuánto gana o pierde, con comisiones descontadas.</p>
-</section>
-
-<section>
-  <div class="seg" role="tablist" id="seg"></div>
-  <div class="detail" id="detail"></div>
-</section>
-
-<details class="card">
-  <summary>Cómo se hace cada estilo en Trade Republic</summary>
-  <div class="help">
-    <div><span class="dot" style="background:var(--s1)"></span><span><b>Stop fijo.</b> Al comprar, pon una alerta en el precio de abajo y otra en el de arriba. Cuando salte una, vende todo a mercado.</span></div>
-    <div><span class="dot" style="background:var(--s2)"></span><span><b>Stop que sube.</b> Pon una alerta en el precio de abajo y súbela cada vez que aquí salga uno más alto. Cuando salte, vende todo.</span></div>
-    <div><span class="dot" style="background:var(--s3)"></span><span><b>Venta por partes.</b> Al llegar al precio de arriba vende la mitad. La otra mitad sigue como el stop que sube.</span></div>
-    <div><span class="dot" style="background:var(--s4)"></span><span><b>Límite de tiempo.</b> Como el stop fijo, y si en 10 sesiones no salta ninguna alerta, aquí saldrá "Vender todo".</span></div>
-    <div><span class="dot" style="background:var(--s5)"></span><span><b>Comprar y mantener.</b> Compra 50 € de las 4 empresas que más han subido en el último año y no vendas nunca. Los 200 € de cada mes, igual (4 × 50 €), con un plan de inversión (sin comisión). Es la referencia a batir.</span></div>
-    <div><span class="dot" style="background:var(--s6)"></span><span><b>Comprar en caídas.</b> Compra cuando una acción buena ha caído fuerte. Alerta abajo (−8 %) y arriba (+5 %); si en 10 sesiones no salta ninguna, aquí saldrá "Vender todo".</span></div>
-    <div><span class="dot" style="background:var(--s7)"></span><span><b>Sin filtro de mercado.</b> Como el stop fijo, pero compra aunque el S&amp;P 500 vaya mal.</span></div>
-    <div><span class="dot" style="background:var(--s8)"></span><span><b>Sin filtro de volumen.</b> Como el stop fijo, pero sin mirar el volumen.</span></div>
-  </div>
-</details>
+<div class="view" id="v-lab" hidden>
+  <h1>Laboratorio</h1><p class="intro">Monta una regla y mira qué habría pasado desde 2010 metiendo 200 € al mes.</p>
+  <section class="card" id="ctrl"></section>
+  <section class="card" id="res" aria-live="polite"></section>
+  <h2>Reglas ya preparadas</h2><p class="intro small" style="margin-top:0" id="rk-txt"></p>
+  <section class="card" id="rank"></section>
+  <details class="card"><summary>Cómo leer esto sin engañarse</summary>
+    <p><b>Por qué hay dos grupos de empresas.</b> Tus 10 son famosas porque ya triunfaron. Probar con ellas es como apostar sabiendo el resultado. Las del Dow Jones de 2010 son las que habrías podido elegir entonces.</p>
+    <p><b>Cuidado con la mejor combinación.</b> Si pruebas 36 reglas, alguna sale bien por suerte. Fíate más si muchas parecidas también salen bien.</p>
+    <p><b>Qué cuenta.</b> 1 € por orden, cambio de divisa, dividendos con retención y compras a la apertura del día siguiente. No cuenta los impuestos por vender ni el filtro de presentación de resultados.</p>
+    <p>Lo que pasó no garantiza lo que pasará.</p></details>
+</div>
 <p class="foot">Dinero ficticio. No es asesoramiento financiero.</p>
 </main>
-
+<nav aria-label="Secciones"><div>
+<button data-v="hoy"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Hoy</button>
+<button data-v="cartera"><svg viewBox="0 0 24 24"><path d="M4 19V11M10 19V5M16 19v-6M21 19H3"/></svg>Carteras</button>
+<button data-v="lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></svg>Laboratorio</button>
+</div></nav>
 <script>
 const VAPID_PUBLIC = 'BAXMgovZOZqvNfEjVqWYgKY26MlweeiUeJ1V9uVY03OX2p3QflwAvEb07xPDTEZJm1g2fwIrJQQl29slBGb9VWA';
-const ESTILOS = ['Stop fijo', 'Stop que sube', 'Venta por partes', 'Límite de tiempo', 'Comprar y mantener', 'Comprar en caídas', 'Sin filtro de mercado', 'Sin filtro de volumen'];
-const CORTO = {'Stop fijo': 'Stop fijo', 'Stop que sube': 'Sube', 'Venta por partes': 'Por partes', 'Límite de tiempo': 'Tiempo', 'Comprar y mantener': 'Mantener', 'Comprar en caídas': 'Caídas', 'Sin filtro de mercado': 'Sin mercado', 'Sin filtro de volumen': 'Sin volumen'};
-const COLOR = {'Stop fijo': 'var(--s1)', 'Stop que sube': 'var(--s2)', 'Venta por partes': 'var(--s3)', 'Límite de tiempo': 'var(--s4)', 'Comprar y mantener': 'var(--s5)', 'Comprar en caídas': 'var(--s6)', 'Sin filtro de mercado': 'var(--s7)', 'Sin filtro de volumen': 'var(--s8)'};
-const DESC = {
-  'Stop fijo': 'Compra acciones que van subiendo. Vende si baja un 5 % (para cortar la pérdida) o si sube un 10 % (para cobrar la ganancia).',
-  'Stop que sube': 'Compra acciones que van subiendo y no les pone techo. El límite de venta sube con el precio: vende cuando cae un 7 % desde lo más alto.',
-  'Venta por partes': 'Compra acciones que van subiendo. Al ganar un 10 % vende la mitad y asegura algo; la otra mitad sigue mientras siga subiendo.',
-  'Límite de tiempo': 'Como Stop fijo (−5 % / +10 %), pero si en 10 días de bolsa no pasa nada, vende igualmente para no tener el dinero parado.',
-  'Comprar y mantener': 'La referencia: compra y no vende nunca. Cada mes, 50 € en las 4 empresas que mejor van en el último año. Si los demás no le ganan, no compensa complicarse.',
-  'Comprar en caídas': 'Lo contrario: compra acciones buenas que han caído fuerte en poco tiempo, esperando el rebote. Vende con +5 %, con −8 % o a los 10 días.',
-  'Sin filtro de mercado': 'Igual que Stop fijo, pero compra aunque la bolsa en general vaya mal. Sirve para ver si ese filtro protege o hace perder oportunidades.',
-  'Sin filtro de volumen': 'Igual que Stop fijo, pero compra aunque se negocien pocas acciones ese día. Sirve para ver si ese filtro ayuda o solo frena.'
-};
-const TICKER = {apple:'AAPL', microsoft:'MSFT', nvidia:'NVDA', amazon:'AMZN', alphabet:'GOOGL', google:'GOOGL', meta:'META', tesla:'TSLA', jpmorgan:'JPM', visa:'V', 'coca-cola':'KO', 'coca cola':'KO'};
-const MARCA = {AAPL:'#555', MSFT:'#00a4ef', NVDA:'#76b900', AMZN:'#ff9900', GOOGL:'#4285f4', META:'#0866ff', TSLA:'#cc0000', JPM:'#5b3a29', V:'#1a1f71', KO:'#e41e2b'};
-const eur = new Intl.NumberFormat('es-ES', {style: 'currency', currency: 'EUR'});
-const pct = new Intl.NumberFormat('es-ES', {style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero'});
-const pct0 = new Intl.NumberFormat('es-ES', {style: 'percent', maximumFractionDigits: 0});
 const $ = (id) => document.getElementById(id);
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const fE = (v) => typeof v === 'number' ? eur.format(v) : '—';
-const fP = (v) => typeof v === 'number' ? pct.format(v) : '—';
-const fDia = (s) => { if (!s) return '—'; const d = new Date(String(s).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? s : d.toLocaleDateString('es-ES', {day: 'numeric', month: 'short', timeZone: 'UTC'}); };
-const tone = (e, v) => { if (typeof v === 'number') { if (v > 0) e.classList.add('up'); else if (v < 0) e.classList.add('down'); } return e; };
-const tick = (name) => { const n = String(name || '').trim(); const t = TICKER[n.toLowerCase()]; return t || n.slice(0, 4).toUpperCase(); };
-const mono = (name) => { const t = tick(name); const m = el('div', 'mono', t.length > 4 ? t.slice(0, 4) : t); m.style.background = MARCA[t] || 'var(--muted)'; if (t.length >= 4) m.style.fontSize = '12px'; return m; };
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const eur = new Intl.NumberFormat('es-ES', {style: 'currency', currency: 'EUR'}), eur0 = new Intl.NumberFormat('es-ES', {style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always'});
+const eurS = new Intl.NumberFormat('es-ES', {style: 'currency', currency: 'EUR', signDisplay: 'exceptZero'});
+const pc = new Intl.NumberFormat('es-ES', {style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero'}), pc0 = new Intl.NumberFormat('es-ES', {style: 'percent', maximumFractionDigits: 0});
+const D = (s) => new Date(s + 'T12:00:00Z');
+const dia = (s, o) => D(s).toLocaleDateString('es-ES', Object.assign({day: 'numeric', month: 'long', timeZone: 'UTC'}, o));
+const signo = (e, v) => { if (v > 0) e.classList.add('up'); if (v < 0) e.classList.add('down'); return e; };
+const COL = {'Las 3 más fuertes': 'var(--c1)', 'Comprar y mantener': 'var(--c2)', 'Fondo S&P 500': 'var(--c3)', 'Fondo mundial': 'var(--c4)'};
+const DESC = {
+  'Las 3 más fuertes': 'Una vez al mes mira cuáles de tus 10 empresas han subido más en el último año y se queda con las 3 primeras. Si una pierde fuerza, la cambia. Con los primeros 200 € solo cabe una.',
+  'Comprar y mantener': 'Cada mes compra 50 € de las 4 empresas que más han subido en el último año. No vende nunca.',
+  'Fondo S&P 500': 'Un solo fondo con las 500 empresas más grandes de Estados Unidos. Compra 200 € al mes y no hace nada más.',
+  'Fondo mundial': 'Un solo fondo con más de mil empresas de todo el mundo. Es la referencia: si una cartera no le gana, no compensa complicarse.'};
+let V = null, H = null, cual = 'Las 3 más fuertes';
 
-let DATA = null, elegido = ESTILOS[0];
-try { elegido = localStorage.getItem('estilo') || elegido; } catch (_) {}
+// Gráfica de líneas con lectura al tocar
+function grafica(box, fechas, series, fmt, etiq) {
+  const W = 340, A = 190, y1 = 10, y2 = 164, x1 = 2, x2 = 338, n = fechas.length;
+  const all = series.flatMap((s) => s.v); let lo = Math.min(...all), hi = Math.max(...all); if (hi === lo) hi = lo + 1; const pad = (hi - lo) * .06; hi += pad; lo = lo > 0 ? Math.max(0, lo - pad) : lo - pad;
+  const X = (i) => x1 + (x2 - x1) * i / Math.max(1, n - 1), Y = (v) => y2 - (y2 - y1) * (v - lo) / (hi - lo);
+  const g = (v) => `<line x1="${x1}" x2="${x2}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${x1}" y="${Y(v) - 4}">${fmt(v)}</text>`;
+  const bruto = (hi - lo) / 2.5, dec = 10 ** Math.floor(Math.log10(bruto)), paso = [1, 2, 2.5, 5, 10].map((k) => k * dec).find((k) => k >= bruto);
+  const marcas = []; for (let v = Math.ceil(lo / paso) * paso; v < hi; v += paso) marcas.push(Math.abs(v) < paso / 1e6 ? 0 : v);
+  box.innerHTML = `<div class="read num"></div><svg class="chart" viewBox="0 0 ${W} ${A}" role="img"><title>${etiq}</title>${marcas.map(g).join('')}` +
+    series.map((s) => `<path d="${s.v.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" ${s.d ? 'stroke-dasharray="3 4"' : ''}/>`).join('') +
+    `<line class="cur" y1="${y1}" y2="${y2}" stroke="var(--muted)" visibility="hidden"/><text x="${x1}" y="184">${corta(fechas[0], n > 60 && D(fechas[0]).getUTCFullYear() < 2020)}</text><text x="${x2}" y="184" text-anchor="end">${corta(fechas[n - 1], D(fechas[0]).getUTCFullYear() < 2020)}</text></svg>`;
+  const svg = box.querySelector('svg'), rd = box.querySelector('.read'), cur = box.querySelector('.cur');
+  const base = 'Toca la gráfica para ver cada fecha.'; rd.textContent = base;
+  const mover = (e) => { const r = svg.getBoundingClientRect(); const i = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) / r.width * W - x1) / (x2 - x1) * (n - 1))));
+    cur.setAttribute('x1', X(i)); cur.setAttribute('x2', X(i)); cur.setAttribute('visibility', 'visible'); rd.textContent = corta(fechas[i]) + ': ' + series.map((s) => s.n + ' ' + fmt(s.v[i])).join(' · '); };
+  svg.addEventListener('pointerdown', mover); svg.addEventListener('pointermove', mover);
+  svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { cur.setAttribute('visibility', 'hidden'); rd.textContent = base; } });
+}
+const corta = (s, largo) => dia(s, D(s) < new Date(Date.now() - 300 * 864e5) || largo ? {day: undefined, month: 'short', year: 'numeric'} : {month: 'short'});
+const leyenda = (box, ss) => { box.replaceChildren(...ss.map((s) => { const x = el('span'); const i = el('i'); i.style.background = s.d ? `repeating-linear-gradient(90deg,${s.c} 0 4px,transparent 4px 7px)` : s.c; x.append(i, document.createTextNode(s.n)); return x; })); };
+const fila = (tag, ...h) => { const r = el(tag, 'row'); r.append(...h); return r; };
+const punto = (c) => { const d = el('span', 'dot'); d.style.background = c; return d; };
+const medio = (a, b) => { const m = el('span', 'm'); m.append(el('b', null, a)); if (b) m.append(el('small', null, b)); return m; };
+const dcha = (a, b, v) => { const r = el('span', 'r num'); r.append(el('b', null, a)); if (b != null) r.append(signo(el('small', null, b), v)); return r; };
 
+function pintarHoy() {
+  const t = new Date(V.actualizado), viejo = Date.now() - D(V.sesion) > 5 * 864e5;
+  $('fecha').textContent = `Precios de cierre del ${dia(V.sesion, {weekday: 'long'})}.` + (viejo ? ' Lleva días sin actualizarse: avisa a Claude.' : '');
+  const h = $('hacer'); h.replaceChildren();
+  // Unas órdenes solo valen para la sesión siguiente a su cierre
+  const hoy = new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Madrid'}), vigente = hoy <= V.proxima_sesion;
+  if (!V.ordenes.length || !vigente) {
+    h.append(el('div', 'big', 'Nada que hacer'), el('p', 'muted', `Las carteras se revisan una vez al mes. La próxima compra toca el ${dia(V.proxima_compra, {weekday: 'long'})}.`));
+  } else {
+    h.append(el('div', 'big', 'Toca comprar o vender'), el('p', 'muted', `El ${dia(V.proxima_sesion, {weekday: 'long'})} a partir de las 15:30. Con dinero real seguirías solo una cartera.`));
+    for (const e of V.estilos.map((x) => x.estilo)) { const xs = V.ordenes.filter((o) => o.estilo === e); if (!xs.length) continue;
+      const c = el('div'); const tt = fila('div', punto(COL[e]), medio(e)); c.append(tt);
+      for (const o of xs) c.append(fila('div', medio(`${o.orden} · ${o.accion}`, o.motivo), dcha(eur.format(o.importe)))); h.append(c); }
+  }
+  const o = V.estilos.slice().sort((a, b) => b.rentabilidad - a.rentabilidad);
+  $('van').replaceChildren(...o.map((s) => { const b = fila('button', punto(COL[s.estilo]), medio(s.estilo, eurS.format(s.ganado) + ' desde el principio'), dcha(eur.format(s.valor), pc.format(s.rentabilidad), s.rentabilidad), el('span', 'go', '›'));
+    b.onclick = () => { cual = s.estilo; pintarCarteras(); ir('cartera'); }; return b; }));
+  const ss = V.estilos.map((s) => ({n: s.estilo, c: COL[s.estilo], v: s.curva.map((x) => x[1] / x[2] - 1)}));
+  leyenda($('leg'), ss); grafica($('g-hoy'), V.estilos[0].curva.map((x) => x[0]), ss, (v) => pc.format(v), 'Ganancia o pérdida de cada cartera');
+}
+
+function pintarCarteras() {
+  $('elige').replaceChildren(...V.estilos.map((s) => { const b = fila('button', punto(COL[s.estilo]), medio(s.estilo), dcha(eur.format(s.valor)), el('span', 'go', s.estilo === cual ? '●' : '○')); b.setAttribute('aria-pressed', s.estilo === cual); b.onclick = () => { cual = s.estilo; pintarCarteras(); }; return b; }));
+  const s = V.estilos.find((x) => x.estilo === cual), d = $('det'); d.replaceChildren();
+  const c = el('section', 'card'); c.append(el('div', 'big', s.estilo), el('p', 'muted', DESC[s.estilo]));
+  const f = el('div', 'facts'); const F = (a, b, v) => { const x = el('div'); x.append(signo(el('b', 'num', a), v || 0), el('span', null, b)); f.append(x); };
+  F(eur.format(s.metido), 'has metido'); F(eurS.format(s.ganado), s.ganado < 0 ? 'has perdido' : 'has ganado', s.ganado); F(eur.format(s.comisiones), 'en comisiones'); F(eur.format(s.caja), 'sin invertir');
+  c.append(f); d.append(c, el('h2', null, 'Lo que tiene'));
+  const p = el('section', 'card');
+  if (!s.posiciones.length) p.append(el('p', 'muted', 'Todavía nada.'));
+  const l = el('div'); for (const x of s.posiciones) l.append(fila('div', medio(x.accion, `Comprada a ${eur.format(x.entrada)} · ahora ${eur.format(x.ahora)}`), dcha(eur.format(x.valor), `${eurS.format(x.ganado)} (${pc.format(x.pct)})`, x.ganado))); if (s.posiciones.length) p.append(l); d.append(p);
+  if (s.cerradas.length) { d.append(el('h2', null, 'Lo que ha vendido')); const q = el('section', 'card'), m = el('div'); for (const x of s.cerradas) m.append(fila('div', medio(x.accion, `${dia(x.fecha)} · ${x.motivo}`), dcha(eurS.format(x.resultado), pc.format(x.pct), x.pct))); q.append(m); d.append(q); }
+  if (s.estilo === 'Las 3 más fuertes') { d.append(el('h2', null, 'Clasificación de hoy')); const q = el('section', 'card'), m = el('div'); q.append(el('p', 'muted small', 'Lo que han subido en el último año, sin contar el último mes.'));
+    V.ranking.forEach((x, i) => m.append(fila('div', el('span', 'num muted', (i + 1) + '.'), medio(x.accion, x.sube ? null : 'Va hacia abajo: no se compra'), dcha(pc.format(x.impulso))))); q.append(m); d.append(q); }
+}
+
+// Laboratorio
+const Q = [['grupo', '¿Con qué empresas?', [['justa', 'Las de 2010'], ['tus10', 'Tus 10']]], ['stop', '¿Cuánto dejas que baje antes de vender?', [['5', '5 %'], ['10', '10 %'], ['20', '20 %']]],
+  ['venta', '¿Cuándo recoges la ganancia?', [['10', 'Al +10 %'], ['25', 'Al +25 %'], ['sube', 'Cuando gire']]], ['merc', 'Si la bolsa en general va mal…', [['1', 'No compro'], ['0', 'Compro igual']]], ['imp', '¿Cuánto en cada compra?', [['50', 'Desde 50 €'], ['200', 'Desde 200 €']]]];
+const REGLA = {
+  'Stop fijo': 'Compra lo que sube. Vende al −5 % o al +10 %.', 'Stop que sube': 'Vende cuando cae un 7 % desde su máximo.', 'Venta por partes': 'Al +10 % vende la mitad y deja correr el resto.',
+  'Límite de tiempo': 'Como el stop fijo, pero vende a los 10 días.', 'Comprar y mantener': 'Las 4 más fuertes cada mes, sin vender nunca.', 'Comprar en caídas': 'Compra tras una caída fuerte y espera el rebote.',
+  'Sin filtro de mercado': 'Stop fijo, pero compra aunque la bolsa vaya mal.', 'Sin filtro de volumen': 'Stop fijo, sin mirar cuánto se negocia.', 'Las 3 más fuertes': 'Revisa una vez al mes y cambia la que pierde fuerza.',
+  'El fondo más fuerte': 'Cada mes, el mejor entre 5 fondos (con oro).', 'Mundo con freno': 'Fondo mundial, pero sale cuando va hacia abajo.', 'Tendencia con aire': 'Vende solo si cae un 20 % desde su máximo.',
+  'Fondo mundial': 'Comprar cada mes y no tocar nada.', 'Fondo S&P 500': 'Comprar cada mes y no tocar nada.', 'Todas a partes iguales': 'Un poco de cada empresa del grupo, sin vender.'};
+let L = {grupo: 'justa', stop: '5', venta: '10', merc: '1', imp: '50'};
+function pintarLab() {
+  $('ctrl').replaceChildren(...Q.map(([k, t, ops]) => { const q = el('div', 'q'); q.setAttribute('role', 'group'); q.setAttribute('aria-label', t); q.append(el('span', null, t)); const s = el('div', 'seg');
+    for (const [v, x] of ops) { const b = el('button', null, x); b.setAttribute('aria-pressed', L[k] === v); b.onclick = () => { L[k] = v; for (const o of s.children) o.setAttribute('aria-pressed', o === b); pintarRes(); if (k === 'grupo') { nota.textContent = NOTA[v]; pintarRank(); } }; s.append(b); }
+    q.append(s); if (k === 'grupo') { nota = el('p', 'muted small', NOTA[L.grupo]); q.append(nota); } return q; }));
+  pintarRes(); pintarRank();
+}
+let nota; const NOTA = {justa: 'Prueba justa: 29 grandes del Dow Jones de 2010, sin saber cuáles triunfarían.', tus10: 'Ojo: hace trampa. Ya sabemos que estas 10 triunfaron.'};
+function pintarRes() {
+  const d = H[L.grupo], x = d.lab[[L.stop, L.venta, L.merc, L.imp].join('|')], fo = d.estilos.find((e) => e.estilo === 'Fondo mundial'), dif = x.valor - fo.valor, r = $('res'); r.replaceChildren();
+  if (L.venta === 'sube') r.append(el('p', 'muted small', `«Cuando gire» significa vender al caer un ${L.stop} % desde su punto más alto.`));
+  const cerca = Math.abs(dif) < fo.valor * .02;
+  r.append(el('div', 'big', cerca ? 'Empata con el fondo mundial' : dif > 0 ? (L.grupo === 'tus10' ? 'Gana, pero con trampa' : 'Gana al fondo mundial') : 'Pierde contra el fondo mundial'));
+  const p = el('p'); p.append('Habrías metido ', el('b', 'num', eur0.format(fo.metido)), ' y tendrías ', el('b', 'num', eur0.format(x.valor)), '. Con el fondo mundial, sin hacer nada, ', el('b', 'num', eur0.format(fo.valor)), '.'); r.append(p);
+  const ss = [{n: 'Tu regla', c: 'var(--c1)', v: x.curva}, {n: 'Fondo mundial', c: 'var(--c4)', v: fo.curva}, {n: 'Metido', c: 'var(--muted)', v: d.metido, d: 1}];
+  const lg = el('div', 'legend'), g = el('div'); leyenda(lg, ss); r.append(lg, g); grafica(g, d.fechas, ss, (v) => eur0.format(v), 'Valor de tu regla frente al fondo mundial');
+  const f = el('div', 'facts'); const F = (a, b) => { const q = el('div'); q.append(el('b', 'num', a), el('span', null, b)); f.append(q); };
+  F(pc0.format(x.v3_gana_fondo), 'de las veces ganó al fondo en 3 años'); F(pc0.format(x.v3_pierde), 'de las veces perdías dinero a los 3 años'); F(pc0.format(x.caida), 'la peor caída por el camino'); F(eur0.format(x.comisiones), `en comisiones, con ${x.cerradas} operaciones`); r.append(f);
+}
+function pintarRank() {
+  const d = H[L.grupo], es = d.estilos.slice().sort((a, b) => b.valor - a.valor), mx = es[0].valor, ref = new Set(['Fondo mundial', 'Fondo S&P 500', 'Todas a partes iguales']);
+  $('rk-txt').textContent = `Lo que tendrías hoy tras meter ${eur0.format(es[0].metido)}, con ${L.grupo === 'justa' ? 'las empresas de 2010' : 'tus 10 empresas'}. En gris, comprar y no elegir. Las diferencias pequeñas entre las primeras pueden ser suerte.`;
+  const l = el('div'); for (const e of es) { const r = el('div', 'row'), m = el('span', 'm'); const a = el('span'); a.style.cssText = 'display:flex;justify-content:space-between;gap:10px'; a.append(el('b', null, e.estilo), el('b', 'num', eur0.format(e.valor)));
+    const b = el('span', 'bar'); b.style.display = 'block'; const i = el('i'); i.style.width = Math.max(1, e.valor / mx * 100) + '%'; i.style.background = ref.has(e.estilo) ? 'var(--c4)' : 'var(--c1)'; b.append(i); m.append(a, el('small', null, `${REGLA[e.estilo]} Peor caída: ${pc0.format(e.caida)}.`), b); r.append(m); l.append(r); }
+  $('rank').replaceChildren(l);
+}
+
+function ir(v) { for (const x of ['hoy', 'cartera', 'lab']) $('v-' + x).hidden = x !== v; for (const b of document.querySelectorAll('nav button')) b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); scrollTo(0, 0); }
+for (const b of document.querySelectorAll('nav button')) b.onclick = () => ir(b.dataset.v);
+const pedir = async (u) => { const r = await fetch(u + '?t=' + Date.now(), {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); return r.json(); };
 async function cargar() {
-  try {
-    const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'});
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    DATA = await r.json(); pintar();
-  } catch (e) { $('lede').textContent = 'No se han podido cargar los datos.'; $('lede').classList.add('err'); }
-}
-
-function pintar() {
-  const d = DATA, est = d.estilos || [];
-  // Cabecera
-  if (d.actualizado) {
-    const t = new Date(d.actualizado), hoy = new Date();
-    const mismoDia = t.toDateString() === hoy.toDateString();
-    $('updated').textContent = (mismoDia ? 'Actualizado hoy a las ' + t.toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit'}) : 'Actualizado el ' + t.toLocaleDateString('es-ES', {weekday: 'long', day: 'numeric', month: 'long'}));
-  }
-  const cerr = est.reduce((a, s) => a + (s.cerradas || 0), 0);
-  const mov = est.some((s) => (s.ganado || 0) !== 0);
-  if (!mov) $('lede').textContent = 'Aún no hay resultados. Todos los estilos están empatados.';
-  else { const m = est.slice().sort((a, b) => (b.rentabilidad || 0) - (a.rentabilidad || 0))[0]; $('lede').textContent = `Va ganando ${m.estilo}, con ${fE(m.ganado)} (${fP(m.rentabilidad)}). Operaciones cerradas en total: ${cerr}.`; }
-
-  // Para mañana
-  const o = $('orders'); o.replaceChildren();
-  const pm = d.para_manana || [];
-  // ¿Hoy o mañana? Si se actualizó hoy antes de las 15:30 (hora de España), las órdenes son para hoy.
-  let paraHoy = false;
-  if (d.actualizado) {
-    const t = new Date(d.actualizado);
-    const f = (o) => t.toLocaleString('es-ES', Object.assign({timeZone: 'Europe/Madrid'}, o));
-    const hoyMad = new Date().toLocaleDateString('es-ES', {timeZone: 'Europe/Madrid'});
-    const hm = parseInt(f({hour: '2-digit', hour12: false}), 10) * 60 + parseInt(f({minute: '2-digit'}), 10);
-    paraHoy = t.toLocaleDateString('es-ES', {timeZone: 'Europe/Madrid'}) === hoyMad && hm < 15 * 60 + 30;
-  }
-  $('orders-h').textContent = paraHoy ? 'Para hoy a las 15:30' : 'Para mañana';
-  if (!pm.length) {
-    const c = el('div', 'calm');
-    c.innerHTML = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="currentColor" opacity=".08"/><path d="M24.5 11.5a9 9 0 1 0 4 11.6 7.5 7.5 0 0 1-4-11.6z" fill="var(--s1)"/></svg>';
-    const t = el('div'); t.append(el('b', null, paraHoy ? 'Nada que hacer hoy' : 'Nada que hacer mañana'), el('span', null, 'Puedes dejar la app tranquila.')); c.append(t); o.append(c);
-  }
-  // Agrupadas por estilo, con lo que usa y lo que le queda libre
-  const conOrden = ESTILOS.filter((e) => pm.some((x) => x.estilo === e));
-  for (const e of conOrden) {
-    const xs = pm.filter((x) => x.estilo === e);
-    const s = est.find((q) => q.estilo === e) || {};
-    const usa = xs.reduce((a, x) => a + (x.orden === 'Comprar' && typeof x.importe === 'number' ? x.importe : 0), 0);
-    const h = el('div', 'grp-head');
-    const nm = el('div', 'grp-name'); const dt = el('span', 'dot'); dt.style.background = COLOR[e]; nm.append(dt, document.createTextNode(e));
-    const mo = el('div', 'grp-money num');
-    if (usa) mo.append(document.createTextNode('Usa '), el('b', null, fE(usa)));
-    if (typeof s.libre === 'number') mo.append(document.createTextNode((usa ? ' · ' : '') + 'libre '), el('b', null, fE(s.libre)));
-    h.append(nm, mo); o.append(h);
-    if (DESC[e]) o.append(el('div', 'grp-desc', DESC[e]));
-    for (const x of xs) {
-      const r = el('div', 'ticket-row');
-      const mid = el('div'); mid.append(el('div', 't-name', x.accion || '—'), el('div', 't-sub', x.motivo || ''));
-      const right = el('div', 't-right');
-      right.append(el('span', 'tag ' + (x.orden === 'Comprar' ? 'buy' : x.orden === 'Vender la mitad' ? 'half' : 'sell'), x.orden));
-      if (typeof x.importe === 'number') right.append(el('div', 't-amt num', fE(x.importe)));
-      r.append(mono(x.accion), mid, right); o.append(r);
-    }
-  }
-  if (pm.length) {
-    const otros = ESTILOS.filter((e) => !conOrden.includes(e));
-    if (otros.length) {
-      const libres = otros.map((e) => (est.find((q) => q.estilo === e) || {}).libre).filter((v) => typeof v === 'number');
-      const igual = libres.length === otros.length && libres.every((v) => v === libres[0]);
-      o.append(el('div', 'rest', 'Sin órdenes: ' + otros.map((e) => CORTO[e]).join(', ') + (igual ? ' (' + fE(libres[0]) + ' libres cada uno).' : '.')));
-    }
-  }
-
-  // Carrera: −10 % … +10 %
-  const race = $('race'); race.replaceChildren();
-  const lim = Math.max(0.1, ...est.map((s) => Math.abs(s.rentabilidad || 0)));
-  for (const s of est) {
-    const lane = el('div');
-    const head = el('div', 'lane-head');
-    const nm = el('div', 'lane-name'); const dt = el('span', 'dot'); dt.style.background = COLOR[s.estilo]; nm.append(dt, document.createTextNode(s.estilo));
-    const val = el('div', 'lane-val num', fE(s.saldo)); const sm = tone(el('small', 'num', fP(s.rentabilidad)), s.rentabilidad); val.append(sm);
-    head.append(nm, val);
-    const tr = el('div', 'track'); tr.append(el('span', 'mid'));
-    const p = 50 + Math.max(-1, Math.min(1, (s.rentabilidad || 0) / lim)) * 48;
-    const run = el('span', 'run'); run.style.background = COLOR[s.estilo]; run.style.left = Math.min(50, p) + '%'; run.style.width = Math.abs(p - 50) + '%';
-    const rn = el('span', 'runner'); rn.style.background = COLOR[s.estilo]; rn.style.left = p + '%';
-    tr.append(run, rn); lane.append(head, tr); race.append(lane);
-  }
-  const sc = el('div', 'scale'); sc.append(el('span', null, '−' + pct0.format(lim)), el('span', null, '0'), el('span', null, '+' + pct0.format(lim))); race.append(sc);
-
-  pintarSeg(); pintarDetalle();
-}
-
-function pintarSeg() {
-  const seg = $('seg'); seg.replaceChildren();
-  for (const e of ESTILOS) {
-    const b = el('button', null, CORTO[e]); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(e === elegido));
-    b.onclick = () => { elegido = e; try { localStorage.setItem('estilo', e); } catch (_) {} pintarSeg(); pintarDetalle(); };
-    seg.append(b);
-  }
-}
-
-function pintarDetalle() {
-  const d = DATA, box = $('detail'); box.replaceChildren();
-  const s = (d.estilos || []).find((x) => x.estilo === elegido) || {};
-  if (DESC[elegido]) box.append(el('p', 'style-desc', DESC[elegido]));
-  const stats = el('div', 'stats');
-  const stat = (k, v, t) => { const c = el('div', 'stat'); c.append(el('div', 'k', k)); const vv = el('div', 'v num', v); if (t !== undefined) tone(vv, t); c.append(vv); return c; };
-  stats.append(stat('Ganado', fE(s.ganado), s.ganado), stat('Aciertos', typeof s.acierto === 'number' ? pct0.format(s.acierto) : '—'), stat('Cerradas', String(s.cerradas ?? 0)),
-    stat('Abiertas', String(s.abiertas ?? 0)), stat('Comisiones', fE(s.comisiones)), stat('Tras impuestos', fE(s.tras_impuestos), s.tras_impuestos));
-  box.append(stats);
-
-  box.append(el('div', 'sub-h', 'Abiertas · alertas para la app'));
-  const pl = el('div', 'card list'); const ps = (d.posiciones || []).filter((p) => p.estilo === elegido);
-  if (!ps.length) pl.append(el('div', 'empty', 'Ninguna posición abierta.'));
-  for (const p of ps) {
-    const it = el('div', 'item'); const mid = el('div');
-    mid.append(el('div', 'i-title', p.accion || '—'), el('div', 'i-sub num', 'Compra ' + fE(p.entrada) + ' · ' + fDia(p.fecha)));
-    const r = el('div', 'range num');
-    r.append(el('span', 'down', fE(p.alerta_baja)), el('i'));
-    if (typeof p.alerta_alta === 'number') r.append(el('span', 'up', fE(p.alerta_alta)));
-    it.append(mono(p.accion), mid, r); pl.append(it);
-  }
-  box.append(pl);
-
-  box.append(el('div', 'sub-h', 'Cerradas'));
-  const cl = el('div', 'card list'); const cs = (d.cerradas || []).filter((c) => c.estilo === elegido);
-  if (!cs.length) cl.append(el('div', 'empty', 'Todavía ninguna.'));
-  for (const c of cs) {
-    const it = el('div', 'item'); const mid = el('div');
-    mid.append(el('div', 'i-title', c.accion || '—'), el('div', 'i-sub num', fE(c.entrada) + ' → ' + fE(c.salida) + ' · ' + fDia(c.fecha_salida)));
-    const r = el('div', 'i-right num'); r.append(tone(el('div', null, fE(c.resultado)), c.resultado), tone(el('div', 'i-sub', fP(c.pct)), c.pct));
-    it.append(mono(c.accion), mid, r); cl.append(it);
-  }
-  box.append(cl);
+  try { V = await pedir('datos.json'); pintarHoy(); pintarCarteras(); } catch (e) { if (!V) $('fecha').textContent = 'No se han podido cargar los datos. Cierra la app y vuelve a abrirla.'; }
+  if (!H) try { H = await pedir('historico.json'); pintarLab(); } catch (e) { $('res').textContent = 'No se ha podido cargar la prueba histórica.'; }
 }
 
 // ---- Avisos ----
@@ -384,6 +251,7 @@ function mostrarCodigo(sub) {
   };
 }
 
+ir('hoy');
 cargar();
 prepararAvisos().catch(() => {});
 document.addEventListener('visibilitychange', () => { if (!document.hidden) cargar(); });
