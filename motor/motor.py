@@ -16,13 +16,21 @@ SECTOR = {"AAPL": "tec", "MSFT": "tec", "NVDA": "tec", "GOOGL": "com", "META": "
 # Fondos cotizados en euros (se compran en Trade Republic)
 FONDOS = {"IWDA.AS": "Mundo", "SXR8.DE": "S&P 500", "EXSA.DE": "Europa", "IQQE.DE": "Emergentes", "4GLD.DE": "Oro"}
 MUNDO = "IWDA.AS"
+# Prueba justa: el Dow Jones tal como era en septiembre de 2010 (sin DuPont, cuyos precios antiguos no son fiables)
+DOW2010 = {"HWM": "ind", "AXP": "fin", "BA": "ind", "BAC": "fin", "CAT": "ind", "CSCO": "tec", "CVX": "ene", "DIS": "con", "GE": "ind",
+           "HD": "con", "HPQ": "tec", "IBM": "tec", "INTC": "tec", "JNJ": "sal", "JPM": "fin", "MDLZ": "bas", "KO": "bas", "MCD": "con",
+           "MMM": "ind", "MRK": "sal", "MSFT": "tec", "PFE": "sal", "PG": "bas", "T": "com", "TRV": "fin", "RTX": "ind", "VZ": "com",
+           "WMT": "bas", "XOM": "ene"}
 MARGEN = 0.00125
 RETENCION = 0.15
 
 
-def descargar(inicio="2008-06-01"):
+def descargar(inicio="2008-06-01", acciones=ACCIONES):
     import yfinance as yf
-    simbolos = list(ACCIONES) + list(FONDOS) + ["^GSPC", "EURUSD=X"]
+    # La sesión de hoy no cuenta hasta que cierra Nueva York
+    ny = pd.Timestamp.now(tz="America/New_York")
+    ultimo = ny.tz_localize(None).normalize() - pd.Timedelta(days=0 if ny.hour * 60 + ny.minute >= 16 * 60 + 10 else 1)
+    simbolos = list(dict.fromkeys(acciones)) + list(FONDOS) + ["^GSPC", "EURUSD=X"]
     bruto = {}
     for s in simbolos:
         for intento in range(3):
@@ -32,12 +40,12 @@ def descargar(inicio="2008-06-01"):
         if not len(h):
             raise SystemExit(f"Sin datos de {s}")
         h.index = pd.DatetimeIndex(h.index.tz_localize(None).normalize())
-        bruto[s] = h[~h.index.duplicated(keep="last")]
+        bruto[s] = h[~h.index.duplicated(keep="last") & (h.index <= ultimo)]
     return bruto
 
 
 class Mercado:
-    def __init__(self, bruto):
+    def __init__(self, bruto, sector=SECTOR):
         # Solo sesiones de EE. UU. con cierre
         sp = bruto["^GSPC"]["Close"].dropna()
         dias = sp.index
@@ -47,7 +55,7 @@ class Mercado:
         self.sp = sp.values
         self.sp200 = sp.rolling(200).mean().values
         self.fx = fx
-        self.sim = list(ACCIONES) + list(FONDOS)
+        self.sim = list(sector) + list(FONDOS)
         self.ix = {s: i for i, s in enumerate(self.sim)}
         k = len(self.sim)
         z = lambda: np.full((self.n, k), np.nan)
@@ -87,9 +95,9 @@ class Mercado:
             self.volok[:, i] = (v > v.rolling(20).mean()).values
         m = dias.month.values
         self.primer = np.r_[True, m[1:] != m[:-1]]          # primera sesión del mes
-        self.iacc = [self.ix[s] for s in ACCIONES]
+        self.iacc = [self.ix[s] for s in sector]
         self.ifon = [self.ix[s] for s in FONDOS]
-        self.sec = {self.ix[s]: v for s, v in SECTOR.items()}
+        self.sec = {self.ix[s]: v for s, v in sector.items()}
         self.w = self.ix[MUNDO]
 
 
@@ -281,4 +289,4 @@ def nuevas():
 
 
 def referencias():
-    return [Indice("Fondo mundial"), Mantener("Las 10 a partes iguales", todas=True)]
+    return [Indice("Fondo mundial"), Mantener("Todas a partes iguales", todas=True)]
