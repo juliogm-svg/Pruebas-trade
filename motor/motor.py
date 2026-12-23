@@ -25,6 +25,21 @@ MARGEN = 0.00125
 RETENCION = 0.15
 
 
+def rellenar(yf, s, h, ultimo):
+    """A veces Yahoo deja en blanco la última sesión: se reconstruye con los precios por horas."""
+    x = yf.Ticker(s).history(period="7d", interval="60m", auto_adjust=False)
+    x = x[x["Close"].notna()]
+    if not len(x): return h
+    dia = pd.DatetimeIndex(x.index.tz_localize(None).normalize())
+    for d in dia.unique():
+        if d <= ultimo and (d not in h.index or not np.isfinite(h.loc[d, "Close"])):
+            g = x[dia == d]
+            for c, v in (("Open", g["Open"].iloc[0]), ("Close", g["Close"].iloc[-1]), ("Volume", g["Volume"].sum()), ("Dividends", 0.)):
+                h.loc[d, c] = float(v)
+            print("Rellenado por horas:", s, d.date())
+    return h.sort_index()
+
+
 def descargar(inicio="2008-06-01", acciones=ACCIONES):
     import yfinance as yf
     # La sesión de hoy no cuenta hasta que cierra Nueva York
@@ -40,7 +55,10 @@ def descargar(inicio="2008-06-01", acciones=ACCIONES):
         if not len(h):
             raise SystemExit(f"Sin datos de {s}")
         h.index = pd.DatetimeIndex(h.index.tz_localize(None).normalize())
-        bruto[s] = h[~h.index.duplicated(keep="last") & (h.index <= ultimo)]
+        h = h[~h.index.duplicated(keep="last") & (h.index <= ultimo)]
+        if s != "EURUSD=X" and s != "^SP500TR":
+            h = rellenar(yf, s, h, ultimo)
+        bruto[s] = h
     # El fondo del S&P 500 trae precios malos en 2010: hasta 2011-02 se usa el índice con dividendos, en euros
     f, tr = bruto["SXR8.DE"], bruto.pop("^SP500TR")["Close"].dropna()
     f = f[f.index >= "2011-02-01"]

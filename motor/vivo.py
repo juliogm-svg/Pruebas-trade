@@ -6,8 +6,8 @@ import pandas_market_calendars as mcal
 from motor import *
 
 INICIO = "2026-12-04"  # se decidió con este cierre; primeras compras, 7/12/2026
-EN_VIVO = [("Las 3 más fuertes", Impulso("Las 3 más fuertes")), ("Comprar y mantener", Mantener()), ("Fondo mundial", Indice("Fondo mundial"))]
-NOMBRE = {**ACCIONES, **FONDOS, MUNDO: "Fondo mundial"}
+EN_VIVO = [("Las 3 más fuertes", Impulso("Las 3 más fuertes")), ("Comprar y mantener", Mantener()), ("Fondo S&P 500", Indice("Fondo S&P 500", fondo="SXR8.DE")), ("Fondo mundial", Indice("Fondo mundial"))]
+NOMBRE = {**ACCIONES, **FONDOS, MUNDO: "Fondo mundial", "SXR8.DE": "Fondo S&P 500"}
 
 ahora = pd.Timestamp.now(tz="UTC")
 cal = mcal.get_calendar("NYSE").schedule((ahora - pd.Timedelta(days=12)).date(), (ahora + pd.Timedelta(days=45)).date())
