@@ -29,11 +29,20 @@ def probar(M):
             if idx[-1] != len(nav) - 1: idx.append(len(nav) - 1)
             s = {a: (round(float(b), 4) if isinstance(b, float) else b) for a, b in s.items()}
             s["años"] = {int(y): round(float(np.prod(f[año == y]) - 1), 4) for y in sorted(set(año))}
-            s["curva"] = [round(float(nav[j]), 3) for j in idx]
+            s["curva"] = [round(c.valor[j]) for j in idx]
             salida.append(s)
-    return dict(desde=str(M.dias[ini].date()), hasta=str(M.dias[fin].date()), corte=CORTE, ventanas=len(arr), fechas=[str(M.dias[ini + j].date()) for j in idx], estilos=salida)
+    metido = [round(c.mets[j]) for j in idx]
+    n_vent = len(arr); arr = arr[::3]
+    fondo = refv["Fondo mundial"][::3]
+    lab = {}
+    for clave, r in laboratorio():
+        c = Cartera(M, r, ini, fin); s = c.resumen(); v = ventanas(r)
+        lab[clave] = dict(valor=round(s["valor"]), anual=round(float(s["anual"]), 4), caida=round(s["caida"], 4), cerradas=s["cerradas"], acierto=round(s["acierto"], 3) if s["cerradas"] else None,
+                          comisiones=round(s["comisiones"]), v3_media=round(float(np.median(v)), 4), v3_pierde=round(float((v < 0).mean()), 3),
+                          v3_gana_fondo=round(float((v > fondo).mean()), 3), curva=[round(c.valor[j]) for j in idx])
+    return dict(desde=str(M.dias[ini].date()), hasta=str(M.dias[fin].date()), corte=CORTE, ventanas=n_vent, metido=metido, lab=lab, fechas=[str(M.dias[ini + j].date()) for j in idx], estilos=salida)
 
 
 if __name__ == "__main__":
     res = dict(generado=dt.date.today().isoformat(), justa=probar(Mercado(descargar(acciones=DOW2010), DOW2010)), tus10=probar(Mercado(descargar())))
-    json.dump(res, open("historico.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(res, open("historico.json", "w"), ensure_ascii=False, separators=(",", ":"))

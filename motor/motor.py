@@ -30,7 +30,7 @@ def descargar(inicio="2008-06-01", acciones=ACCIONES):
     # La sesión de hoy no cuenta hasta que cierra Nueva York
     ny = pd.Timestamp.now(tz="America/New_York")
     ultimo = ny.tz_localize(None).normalize() - pd.Timedelta(days=0 if ny.hour * 60 + ny.minute >= 16 * 60 + 10 else 1)
-    simbolos = list(dict.fromkeys(acciones)) + list(FONDOS) + ["^GSPC", "EURUSD=X"]
+    simbolos = list(dict.fromkeys(acciones)) + list(FONDOS) + ["^GSPC", "EURUSD=X", "^SP500TR"]
     bruto = {}
     for s in simbolos:
         for intento in range(3):
@@ -41,6 +41,13 @@ def descargar(inicio="2008-06-01", acciones=ACCIONES):
             raise SystemExit(f"Sin datos de {s}")
         h.index = pd.DatetimeIndex(h.index.tz_localize(None).normalize())
         bruto[s] = h[~h.index.duplicated(keep="last") & (h.index <= ultimo)]
+    # El fondo del S&P 500 trae precios malos en 2010: hasta 2011-02 se usa el índice con dividendos, en euros
+    f, tr = bruto["SXR8.DE"], bruto.pop("^SP500TR")["Close"].dropna()
+    f = f[f.index >= "2011-02-01"]
+    e = (tr / bruto["EURUSD=X"]["Close"].reindex(tr.index).ffill()).dropna()
+    base = e[e.index <= f.index[0]].iloc[-1]
+    a = e[e.index < f.index[0]] / base * f["Close"].dropna().iloc[0]
+    bruto["SXR8.DE"] = pd.concat([pd.DataFrame(dict(Open=a.shift(1), Close=a, Volume=0., Dividends=0.)), f])
     return bruto
 
 
@@ -211,13 +218,6 @@ class Señal:
             libre -= imp + 1; vivos += 1; sec.append(M.sec[i])
 
 
-def ultimo_del_mes(M, t):
-    """True si la sesión SIGUIENTE estrena mes. En vivo (último dato) mira el calendario."""
-    if t + 1 < M.n: return bool(M.primer[t + 1])
-    d = M.dias[t]
-    return (d + pd.offsets.BDay(1)).month != d.month
-
-
 class Mantener:
     """Cada mes, 4 compras iguales en las 4 acciones con más impulso. No vende."""
     junta = True; stop0 = 0
@@ -234,13 +234,13 @@ class Mantener:
 class Indice:
     """Plan mensual en un fondo mundial. Con media=True, sale si está bajo su media de 200."""
     junta = True; stop0 = 0
-    def __init__(s, nombre, media=False): s.nombre, s.media = nombre, media
+    def __init__(s, nombre, media=False, fondo=MUNDO): s.nombre, s.media, s.fondo = nombre, media, fondo
     def decidir(s, c, t, primero):
-        M, w = c.M, c.M.w
+        M, w = c.M, c.M.ix[s.fondo]
         if not s.media:
             if (primero or M.primer[t]) and c.caja > 10: c.compras.append((w, c.caja, 0., "Compra del mes"))
             return
-        if not (primero or ultimo_del_mes(M, t)): return
+        if not (primero or M.primer[t]): return
         if M.cl[t, w] > M.ma200[t, w]:
             if c.caja > 50: c.compras.append((w, c.caja - 1, 1., "El fondo mundial va hacia arriba"))
         else:
@@ -257,7 +257,7 @@ class Impulso:
         return sorted(v, key=lambda i: -mo[t, i])
     def decidir(s, c, t, primero):
         M = c.M
-        if not (primero or ultimo_del_mes(M, t)): return
+        if not (primero or M.primer[t]): return
         L = s.lista(M, t); caja = c.caja; quedan = []
         for p in c.pos:
             if p.i in L[:s.margen]: quedan.append(p)
@@ -289,4 +289,17 @@ def nuevas():
 
 
 def referencias():
-    return [Indice("Fondo mundial"), Mantener("Todas a partes iguales", todas=True)]
+    return [Indice("Fondo mundial"), Indice("Fondo S&P 500", fondo="SXR8.DE"), Mantener("Todas a partes iguales", todas=True)]
+
+
+# Laboratorio: combinaciones que se pueden elegir en la app
+LAB = dict(stop=[5, 10, 20], venta=["10", "25", "sube"], mercado=[1, 0], importe=[50, 200])
+
+
+def laboratorio():
+    for st in LAB["stop"]:
+        for ve in LAB["venta"]:
+            for me in LAB["mercado"]:
+                for im in LAB["importe"]:
+                    yield f"{st}|{ve}|{me}|{im}", Señal("lab", stop0=st / 100, objetivo=None if ve == "sube" else int(ve) / 100, sube=st / 100 if ve == "sube" else None,
+                                                       mercado=bool(me), volumen=False, minimo=float(im), parte=.2 if im == 50 else 1 / 3, maxpos=5 if im == 50 else 3)

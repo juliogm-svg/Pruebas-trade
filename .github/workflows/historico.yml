@@ -3,7 +3,7 @@ name: Prueba histórica
 on:
   push:
     branches: [main]
-    paths: ['motor/**', '.github/workflows/historico.yml']
+    paths: ['motor/motor.py', 'motor/historico.py', '.github/workflows/historico.yml']
   workflow_dispatch:
 
 permissions:

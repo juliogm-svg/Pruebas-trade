@@ -12,7 +12,7 @@ def falso(n=900, sem=1):
     return b
 
 b = falso(); M = Mercado(b)
-for r in actuales() + nuevas() + referencias():
+for r in actuales() + nuevas() + referencias() + [r for _, r in laboratorio()]:
     c = Cartera(M, r, 260, 899)
     # El dinero cuadra: valor = metido + resultados cerrados + resultado de lo abierto
     ab = sum(p.n * M.cl[899, p.i] + p.ing - p.coste for p in c.pos)

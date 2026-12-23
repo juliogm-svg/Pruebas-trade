@@ -1,0 +1,35 @@
+name: Carteras del día
+
+# Varias horas por si los precios tardan: si ya está al día, no hace nada.
+on:
+  schedule:
+    - cron: '35 21 * * 1-5'
+    - cron: '35 22 * * 1-5'
+    - cron: '35 5 * * 2-6'
+  push:
+    branches: [main]
+    paths: ['motor/motor.py', 'motor/vivo.py', '.github/workflows/diario.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: diario
+
+jobs:
+  calcular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas yfinance pandas_market_calendars
+      - run: python motor/test_motor.py
+      - run: python motor/vivo.py ${{ github.event_name != 'schedule' && '--forzar' || '' }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A datos.json
+          git diff --cached --quiet || { git commit -m "Carteras del día"; git pull --rebase; git push; }
