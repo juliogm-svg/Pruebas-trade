@@ -1,7 +1,36 @@
 {
-  "actualizado": "2026-12-23T22:52:42+01:00",
-  "aviso": "Nada que hacer mañana. Hoy no hubo datos fiables de las acciones: la hoja sigue como ayer. Va mejor Sin filtro de mercado (3 abiertas, 0 € cerrado).",
-  "para_manana": [],
+  "actualizado": "2026-12-24T23:18:55+01:00",
+  "aviso": "Lunes 28/12: Sin filtro de volumen compra 50 € de Meta, Visa, Amazon y Tesla. El resto, nada. Va mejor Sin filtro de mercado (3 abiertas, +0,8 € sin cerrar).",
+  "para_manana": [
+    {
+      "estilo": "Sin filtro de volumen",
+      "accion": "Meta",
+      "orden": "Comprar",
+      "importe": 50,
+      "motivo": "Tendencia al alza, RSI 68,6; volumen bajo (sesión corta), este estilo no lo mira"
+    },
+    {
+      "estilo": "Sin filtro de volumen",
+      "accion": "Visa",
+      "orden": "Comprar",
+      "importe": 50,
+      "motivo": "Tendencia al alza, RSI 66,6; volumen bajo (sesión corta), este estilo no lo mira"
+    },
+    {
+      "estilo": "Sin filtro de volumen",
+      "accion": "Amazon",
+      "orden": "Comprar",
+      "importe": 50,
+      "motivo": "Tendencia al alza, RSI 63,7; volumen bajo (sesión corta), este estilo no lo mira"
+    },
+    {
+      "estilo": "Sin filtro de volumen",
+      "accion": "Tesla",
+      "orden": "Comprar",
+      "importe": 50,
+      "motivo": "Tendencia al alza, RSI 55,3; volumen bajo (sesión corta), este estilo no lo mira"
+    }
+  ],
   "estilos": [
     {
       "estilo": "Stop fijo",
@@ -58,14 +87,14 @@
     {
       "estilo": "Comprar y mantener",
       "metido": 200,
-      "ganado": -3.94,
-      "saldo": 196.06,
-      "rentabilidad": -0.0197,
+      "ganado": -1.04,
+      "saldo": 198.96,
+      "rentabilidad": -0.0052,
       "acierto": null,
       "abiertas": 4,
       "cerradas": 0,
       "comisiones": 4,
-      "tras_impuestos": -3.94,
+      "tras_impuestos": -1.04,
       "libre": 0
     },
     {
@@ -105,7 +134,7 @@
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 200
+      "libre": 0
     }
   ],
   "posiciones": [
