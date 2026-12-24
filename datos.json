@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-23T19:45:05+01:00",
- "sesion": "2026-12-22",
- "proxima_sesion": "2026-12-23",
+ "actualizado": "2026-12-24T02:50:35+01:00",
+ "sesion": "2026-12-23",
+ "proxima_sesion": "2026-12-24",
  "proxima_revision": "2027-01-04",
  "proxima_compra": "2027-01-05",
  "ordenes": [],
@@ -9,9 +9,9 @@
   {
    "estilo": "Las 3 más fuertes",
    "metido": 200.0,
-   "valor": 194.05,
-   "ganado": -5.95,
-   "rentabilidad": -0.0297,
+   "valor": 194.73,
+   "ganado": -5.27,
+   "rentabilidad": -0.0263,
    "caja": 9.0,
    "comisiones": 1.0,
    "dividendos": 0.0,
@@ -80,17 +80,22 @@
      "2026-12-22",
      194.05,
      200.0
+    ],
+    [
+     "2026-12-23",
+     194.73,
+     200.0
     ]
    ],
    "posiciones": [
     {
      "accion": "Coca-Cola",
-     "valor": 185.05,
-     "ganado": -5.95,
-     "pct": -0.0311,
+     "valor": 185.73,
+     "ganado": -5.27,
+     "pct": -0.0276,
      "entrada": 89.45,
-     "ahora": 87.12,
-     "hoy": 0.0029,
+     "ahora": 87.44,
+     "hoy": 0.0037,
      "fecha": "2026-12-07"
     }
    ],
@@ -99,9 +104,9 @@
   {
    "estilo": "Comprar y mantener",
    "metido": 200.0,
-   "valor": 195.68,
-   "ganado": -4.32,
-   "rentabilidad": -0.0216,
+   "valor": 196.35,
+   "ganado": -3.65,
+   "rentabilidad": -0.0183,
    "caja": 0.0,
    "comisiones": 4.0,
    "dividendos": 0.0,
@@ -170,47 +175,52 @@
      "2026-12-22",
      195.68,
      200.0
+    ],
+    [
+     "2026-12-23",
+     196.35,
+     200.0
     ]
    ],
    "posiciones": [
     {
      "accion": "Visa",
-     "valor": 49.88,
-     "ganado": -0.12,
-     "pct": -0.0023,
+     "valor": 50.1,
+     "ganado": 0.1,
+     "pct": 0.0021,
      "entrada": 402.48,
-     "ahora": 409.73,
-     "hoy": 0.0114,
+     "ahora": 411.54,
+     "hoy": 0.0043,
      "fecha": "2026-12-07"
     },
     {
      "accion": "Microsoft",
-     "valor": 49.64,
-     "ganado": -0.36,
-     "pct": -0.0073,
+     "valor": 49.78,
+     "ganado": -0.22,
+     "pct": -0.0043,
      "entrada": 423.11,
-     "ahora": 428.61,
-     "hoy": -0.0021,
+     "ahora": 429.88,
+     "hoy": 0.0029,
      "fecha": "2026-12-07"
     },
     {
      "accion": "Apple",
-     "valor": 48.43,
-     "ganado": -1.57,
-     "pct": -0.0314,
+     "valor": 48.56,
+     "ganado": -1.44,
+     "pct": -0.0288,
      "entrada": 322.76,
-     "ahora": 319.01,
-     "hoy": -0.0038,
+     "ahora": 319.86,
+     "hoy": 0.0027,
      "fecha": "2026-12-07"
     },
     {
      "accion": "Coca-Cola",
-     "valor": 47.72,
-     "ganado": -2.28,
-     "pct": -0.0455,
+     "valor": 47.9,
+     "ganado": -2.1,
+     "pct": -0.042,
      "entrada": 89.45,
-     "ahora": 87.12,
-     "hoy": 0.0029,
+     "ahora": 87.44,
+     "hoy": 0.0037,
      "fecha": "2026-12-07"
     }
    ],
@@ -219,9 +229,9 @@
   {
    "estilo": "Fondo S&P 500",
    "metido": 200.0,
-   "valor": 202.69,
-   "ganado": 2.69,
-   "rentabilidad": 0.0134,
+   "valor": 204.04,
+   "ganado": 4.04,
+   "rentabilidad": 0.0202,
    "caja": 0.0,
    "comisiones": 0.0,
    "dividendos": 0.0,
@@ -290,17 +300,22 @@
      "2026-12-22",
      202.69,
      200.0
+    ],
+    [
+     "2026-12-23",
+     204.04,
+     200.0
     ]
    ],
    "posiciones": [
     {
      "accion": "Fondo S&P 500",
-     "valor": 202.69,
-     "ganado": 2.69,
-     "pct": 0.0134,
+     "valor": 204.04,
+     "ganado": 4.04,
+     "pct": 0.0202,
      "entrada": 727.79,
-     "ahora": 737.56,
-     "hoy": -0.0051,
+     "ahora": 742.5,
+     "hoy": 0.0067,
      "fecha": "2026-12-07"
     }
    ],
@@ -309,9 +324,9 @@
   {
    "estilo": "Fondo mundial",
    "metido": 200.0,
-   "valor": 201.61,
-   "ganado": 1.61,
-   "rentabilidad": 0.008,
+   "valor": 203.08,
+   "ganado": 3.08,
+   "rentabilidad": 0.0154,
    "caja": 0.0,
    "comisiones": 0.0,
    "dividendos": 0.0,
@@ -380,17 +395,22 @@
      "2026-12-22",
      201.61,
      200.0
+    ],
+    [
+     "2026-12-23",
+     203.08,
+     200.0
     ]
    ],
    "posiciones": [
     {
      "accion": "Fondo mundial",
-     "valor": 201.61,
-     "ganado": 1.61,
-     "pct": 0.008,
+     "valor": 203.08,
+     "ganado": 3.08,
+     "pct": 0.0154,
      "entrada": 129.23,
-     "ahora": 130.27,
-     "hoy": -0.0027,
+     "ahora": 131.22,
+     "hoy": 0.0073,
      "fecha": "2026-12-07"
     }
    ],
@@ -400,58 +420,58 @@
  "ranking": [
   {
    "accion": "Coca-Cola",
-   "impulso": 0.3844,
+   "impulso": 0.3656,
    "sube": true
   },
   {
    "accion": "Apple",
-   "impulso": 0.2517,
+   "impulso": 0.2883,
    "sube": true
   },
   {
    "accion": "Visa",
-   "impulso": 0.1507,
+   "impulso": 0.1628,
    "sube": true
   },
   {
    "accion": "Amazon",
-   "impulso": 0.0856,
+   "impulso": 0.118,
    "sube": true
   },
   {
    "accion": "Microsoft",
-   "impulso": -0.0029,
+   "impulso": 0.0156,
    "sube": true
   },
   {
    "accion": "JPMorgan",
-   "impulso": -0.0211,
+   "impulso": -0.0199,
    "sube": false
   },
   {
    "accion": "Alphabet",
-   "impulso": -0.1363,
+   "impulso": -0.0894,
    "sube": false
   },
   {
    "accion": "Meta",
-   "impulso": -0.1487,
-   "sube": true
-  },
-  {
-   "accion": "Tesla",
-   "impulso": -0.2813,
+   "impulso": -0.0966,
    "sube": true
   },
   {
    "accion": "Nvidia",
-   "impulso": -0.3064,
+   "impulso": -0.1015,
    "sube": false
+  },
+  {
+   "accion": "Tesla",
+   "impulso": -0.2113,
+   "sube": true
   }
  ],
  "mercado": {
-  "sp": 7316.0,
-  "media200": 7385.0,
+  "sp": 7378.0,
+  "media200": 7388.0,
   "arriba": false
  }
 }
