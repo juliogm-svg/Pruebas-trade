@@ -1,34 +1,13 @@
 {
-  "actualizado": "2026-12-25T22:45:29+01:00",
-  "aviso": "Hoy no hubo bolsa en EE. UU. (Navidad). Lunes 28/12: Sin filtro de volumen compra 50 € de Meta, Visa, Amazon y Tesla. El resto, nada.",
+  "actualizado": "2026-12-28T22:58:19+01:00",
+  "aviso": "Mañana: Sin filtro de volumen compra 50 € de Visa (hoy faltó un precio fiable). Hoy compró Meta, Amazon y Tesla. Sin cierres fiables hoy: lo demás sigue igual.",
   "para_manana": [
-    {
-      "estilo": "Sin filtro de volumen",
-      "accion": "Meta",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Tendencia al alza, RSI 68,6; volumen bajo (sesión corta), este estilo no lo mira"
-    },
     {
       "estilo": "Sin filtro de volumen",
       "accion": "Visa",
       "orden": "Comprar",
       "importe": 50,
-      "motivo": "Tendencia al alza, RSI 66,6; volumen bajo (sesión corta), este estilo no lo mira"
-    },
-    {
-      "estilo": "Sin filtro de volumen",
-      "accion": "Amazon",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Tendencia al alza, RSI 63,7; volumen bajo (sesión corta), este estilo no lo mira"
-    },
-    {
-      "estilo": "Sin filtro de volumen",
-      "accion": "Tesla",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Tendencia al alza, RSI 55,3; volumen bajo (sesión corta), este estilo no lo mira"
+      "motivo": "Pendiente del 24/12: tendencia al alza, RSI 66,6; hoy no hubo precio de apertura fiable"
     }
   ],
   "estilos": [
@@ -130,7 +109,7 @@
       "saldo": 200,
       "rentabilidad": 0.0,
       "acierto": null,
-      "abiertas": 0,
+      "abiertas": 3,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
@@ -193,6 +172,30 @@
       "alerta_baja": 344.6164,
       "alerta_alta": 399.0295,
       "fecha": "2026-12-22"
+    },
+    {
+      "estilo": "Sin filtro de volumen",
+      "accion": "Meta",
+      "entrada": 681.1913,
+      "alerta_baja": 647.1318,
+      "alerta_alta": 749.3105,
+      "fecha": "2026-12-28"
+    },
+    {
+      "estilo": "Sin filtro de volumen",
+      "accion": "Amazon",
+      "entrada": 255.2029,
+      "alerta_baja": 242.4428,
+      "alerta_alta": 280.7232,
+      "fecha": "2026-12-28"
+    },
+    {
+      "estilo": "Sin filtro de volumen",
+      "accion": "Tesla",
+      "entrada": 364.8181,
+      "alerta_baja": 346.5772,
+      "alerta_alta": 401.2999,
+      "fecha": "2026-12-28"
     }
   ],
   "cerradas": [
