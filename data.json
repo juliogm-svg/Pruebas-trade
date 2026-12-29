@@ -1,15 +1,7 @@
 {
-  "actualizado": "2026-12-28T22:58:19+01:00",
-  "aviso": "Mañana: Sin filtro de volumen compra 50 € de Visa (hoy faltó un precio fiable). Hoy compró Meta, Amazon y Tesla. Sin cierres fiables hoy: lo demás sigue igual.",
-  "para_manana": [
-    {
-      "estilo": "Sin filtro de volumen",
-      "accion": "Visa",
-      "orden": "Comprar",
-      "importe": 50,
-      "motivo": "Pendiente del 24/12: tendencia al alza, RSI 66,6; hoy no hubo precio de apertura fiable"
-    }
-  ],
+  "actualizado": "2026-12-29T23:06:20+01:00",
+  "aviso": "Nada que hacer mañana. Hoy Sin filtro de volumen compró Visa (421,14 €). S&P 500 justo en su media de 200: no se abre nada. Mejor: seis estilos en 0 %.",
+  "para_manana": [],
   "estilos": [
     {
       "estilo": "Stop fijo",
@@ -66,14 +58,14 @@
     {
       "estilo": "Comprar y mantener",
       "metido": 200,
-      "ganado": -1.04,
-      "saldo": 198.96,
-      "rentabilidad": -0.0052,
+      "ganado": -0.75,
+      "saldo": 199.25,
+      "rentabilidad": -0.0038,
       "acierto": null,
       "abiertas": 4,
       "cerradas": 0,
       "comisiones": 4,
-      "tras_impuestos": -1.04,
+      "tras_impuestos": -0.75,
       "libre": 0
     },
     {
@@ -109,11 +101,11 @@
       "saldo": 200,
       "rentabilidad": 0.0,
       "acierto": null,
-      "abiertas": 3,
+      "abiertas": 4,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 0
+      "libre": 0.0
     }
   ],
   "posiciones": [
@@ -180,6 +172,14 @@
       "alerta_baja": 647.1318,
       "alerta_alta": 749.3105,
       "fecha": "2026-12-28"
+    },
+    {
+      "estilo": "Sin filtro de volumen",
+      "accion": "Visa",
+      "entrada": 421.1395,
+      "alerta_baja": 400.0825,
+      "alerta_alta": 463.2535,
+      "fecha": "2026-12-29"
     },
     {
       "estilo": "Sin filtro de volumen",
