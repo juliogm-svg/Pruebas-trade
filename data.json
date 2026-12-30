@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-29T23:06:20+01:00",
-  "aviso": "Nada que hacer mañana. Hoy Sin filtro de volumen compró Visa (421,14 €). S&P 500 justo en su media de 200: no se abre nada. Mejor: seis estilos en 0 %.",
+  "actualizado": "2026-12-30T22:58:48+01:00",
+  "aviso": "Nada que hacer mañana. S&P 500 bajo su media de 200 y volumen flojo: no se abre nada. Ninguna vendida. Mejor: seis estilos en 0 %.",
   "para_manana": [],
   "estilos": [
     {
@@ -58,14 +58,14 @@
     {
       "estilo": "Comprar y mantener",
       "metido": 200,
-      "ganado": -0.75,
-      "saldo": 199.25,
-      "rentabilidad": -0.0038,
+      "ganado": -0.92,
+      "saldo": 199.08,
+      "rentabilidad": -0.0046,
       "acierto": null,
       "abiertas": 4,
       "cerradas": 0,
       "comisiones": 4,
-      "tras_impuestos": -0.75,
+      "tras_impuestos": -0.92,
       "libre": 0
     },
     {
