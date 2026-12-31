@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-30T22:58:48+01:00",
-  "aviso": "Nada que hacer mañana. S&P 500 bajo su media de 200 y volumen flojo: no se abre nada. Ninguna vendida. Mejor: seis estilos en 0 %.",
+  "actualizado": "2026-12-31T22:58:00+01:00",
+  "aviso": "Nada que hacer: mañana 1/1 no hay bolsa. S&P 500 bajo su media de 200, no se abre nada. Ninguna vendida. Mejor: seis estilos en 0 %.",
   "para_manana": [],
   "estilos": [
     {
@@ -58,14 +58,14 @@
     {
       "estilo": "Comprar y mantener",
       "metido": 200,
-      "ganado": -0.92,
-      "saldo": 199.08,
-      "rentabilidad": -0.0046,
+      "ganado": -2.01,
+      "saldo": 197.99,
+      "rentabilidad": -0.01,
       "acierto": null,
       "abiertas": 4,
       "cerradas": 0,
       "comisiones": 4,
-      "tras_impuestos": -0.92,
+      "tras_impuestos": -2.01,
       "libre": 0
     },
     {
