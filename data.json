@@ -1,111 +1,111 @@
 {
-  "actualizado": "2026-12-31T22:58:00+01:00",
-  "aviso": "Nada que hacer: mañana 1/1 no hay bolsa. S&P 500 bajo su media de 200, no se abre nada. Ninguna vendida. Mejor: seis estilos en 0 %.",
+  "actualizado": "2027-01-01T22:50:00+01:00",
+  "aviso": "Hoy no hubo bolsa en EE. UU. (Año Nuevo). Nada que hacer mañana: es sábado. Enero suma 200 € a cada estilo. Mejor: seis estilos en 0 %.",
   "para_manana": [],
   "estilos": [
     {
       "estilo": "Stop fijo",
-      "metido": 200,
+      "metido": 400,
       "ganado": 0,
-      "saldo": 200,
+      "saldo": 400,
       "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 200
+      "libre": 400
     },
     {
       "estilo": "Stop que sube",
-      "metido": 200,
+      "metido": 400,
       "ganado": 0,
-      "saldo": 200,
+      "saldo": 400,
       "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 200
+      "libre": 400
     },
     {
       "estilo": "Venta por partes",
-      "metido": 200,
+      "metido": 400,
       "ganado": 0,
-      "saldo": 200,
+      "saldo": 400,
       "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 200
+      "libre": 400
     },
     {
       "estilo": "Límite de tiempo",
-      "metido": 200,
+      "metido": 400,
       "ganado": 0,
-      "saldo": 200,
+      "saldo": 400,
       "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 0,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 200
+      "libre": 400
     },
     {
       "estilo": "Comprar y mantener",
-      "metido": 200,
+      "metido": 400,
       "ganado": -2.01,
-      "saldo": 197.99,
-      "rentabilidad": -0.01,
+      "saldo": 397.99,
+      "rentabilidad": -0.005,
       "acierto": null,
       "abiertas": 4,
       "cerradas": 0,
       "comisiones": 4,
       "tras_impuestos": -2.01,
-      "libre": 0
+      "libre": 200
     },
     {
       "estilo": "Comprar en caídas",
-      "metido": 200,
+      "metido": 400,
       "ganado": -1.11,
-      "saldo": 198.89,
-      "rentabilidad": -0.0055,
+      "saldo": 398.89,
+      "rentabilidad": -0.0028,
       "acierto": 0.0,
       "abiertas": 0,
       "cerradas": 1,
       "comisiones": 2,
       "tras_impuestos": -1.11,
-      "libre": 198.89
+      "libre": 398.89
     },
     {
       "estilo": "Sin filtro de mercado",
-      "metido": 200,
+      "metido": 400,
       "ganado": 0,
-      "saldo": 200,
+      "saldo": 400,
       "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 3,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 50.04
+      "libre": 250.04
     },
     {
       "estilo": "Sin filtro de volumen",
-      "metido": 200,
+      "metido": 400,
       "ganado": 0,
-      "saldo": 200,
+      "saldo": 400,
       "rentabilidad": 0.0,
       "acierto": null,
       "abiertas": 4,
       "cerradas": 0,
       "comisiones": 0,
       "tras_impuestos": 0,
-      "libre": 0.0
+      "libre": 200.0
     }
   ],
   "posiciones": [
